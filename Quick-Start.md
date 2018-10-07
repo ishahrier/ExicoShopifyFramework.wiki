@@ -15,7 +15,7 @@ dotnet new -i ExicoShopifyApp
 
 Now type in 
 
-```
+```powershell
 dotnet new 
 ```
 
