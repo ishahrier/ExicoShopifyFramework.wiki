@@ -11,7 +11,7 @@ The easiest way to create a Shopify app using **ExicoShopifyFramework** is to us
 dotnet new -i ExicoShopifyApp
 ```
 
-![Imgur](https://i.imgur.com/XJz6Hlv.png)
+![Imgur](https://i.imgur.com/yymS3FP.png)
 
 Now type in 
 
