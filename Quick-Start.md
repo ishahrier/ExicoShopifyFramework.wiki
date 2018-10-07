@@ -7,7 +7,7 @@
 
 The easiest way to create a Shopify app using **ExicoShopifyFramework** is to use the ExicoShopifyApp template. Open up the command prompt and type in the following command
 
-```
+```powershell
 dotnet new -i ExicoShopifyApp
 ```
 
@@ -27,7 +27,7 @@ And you should see that new **dotnet core**  project template has been added to 
 
 Now lets create a new Shopify app project using the template we just installed. Type 
 
-```
+```powershell
 dotnet new ExicoShopifyApp
 ```
 
