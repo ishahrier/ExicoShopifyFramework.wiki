@@ -1,27 +1,6 @@
 ## In this quick start guide I will cover the following things
 
 - How to create a project using **ExicoShopifyFramework** 
-- How to install the app to a actual Shopify store 
-
-### Install the project template
-
-The easiest way to create a Shopify app using **ExicoShopifyFramework** is to use the ExicoShopifyApp template. Open up the command prompt and type in the following command
-
-```
-dotnet new -i ExicoShopifyApp
-```
-
-Now type in 
-
-```
-dotnet new 
-```
-
-And you should see that new **dotnet core**  project template has been added to your system called **ExicoShopifyApp**
-
-## In this quick start guide I will cover the following things
-
-- How to create a project using **ExicoShopifyFramework** 
 - How to install the app to a actual shopify store 
 
 ### Install the project template
@@ -134,3 +113,4 @@ Now one last thing, **ExicoShopifyFramework** uses a database and for my case th
 
 
 
+### Build, run and install our app on a Shopify store
