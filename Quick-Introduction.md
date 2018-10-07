@@ -166,3 +166,24 @@ As for the mandatory controller settings leave them blank for now.
 > ![Imgur](https://i.imgur.com/UMUjHcK.png)
 >
 > NOTE: **MandatoryWebHooks** is a built in controller.
+
+
+
+### Let's install the app
+
+In this step you need to create a development store if you do not have one already. I already created one called https://dev-3-store.myshopify.com (owner email is ishahrier@exico.ca)
+
+Our goal is to install our demo app in this store. Now our app is running locally and it is not listed in the app store yet. So we need to install this manually. To install it manually on a development store do the following steps from the app setup page **More Actions->Install on development store**
+
+![Imgur](https://i.imgur.com/OVP8xfs.png)
+
+
+
+Then choose the development store (in this the store is https://dev-3-store.myshopify.com) 
+
+![Imgur](https://i.imgur.com/0R3a4gc.png)
+
+
+
+Hit install and it will start the installation process and the framework will take over the rest of the process
+
