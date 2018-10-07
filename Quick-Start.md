@@ -114,3 +114,24 @@ Now one last thing, **ExicoShopifyFramework** uses a database and for my case th
 
 
 ### Build, run and install our app on a Shopify store
+
+We we build the app, lets just check whether our project has the latest **Exico.Shopify.Web.Core**
+
+NuGet package. Open up the package manager console and execute the following command
+
+```powershell
+Update-Package Exico.Shopify.Web.Core
+```
+
+After that, we are sure that we are using the latest version so now lets build the project and there should not be any error while building. Now run the app and you should see something similar to this
+
+[pic]
+
+Once the app runs it also creates the database in the background. If I connect to my database server then I see that the database is indeed created 
+
+[pic]
+
+Now we close the app for a minute. 
+
+(to be continued...)
+
