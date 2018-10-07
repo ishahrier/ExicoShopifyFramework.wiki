@@ -1,4 +1,4 @@
-## In this quick start guide I will cover the following things
+## In this quick intro guide I will cover the following things
 
 - How to create a project using **ExicoShopifyFramework** 
 - How to install the app to a actual shopify store 
@@ -113,9 +113,9 @@ Now one last thing, **ExicoShopifyFramework** uses a database and for my case th
 
 
 
-### Build, run and install our app on a Shopify store
+### Build, run and create database
 
-We we build the app, lets just check whether our project has the latest **Exico.Shopify.Web.Core**
+Before we build the app, lets just check whether our project has the latest **Exico.Shopify.Web.Core**
 
 NuGet package. Open up the package manager console and execute the following command
 
@@ -123,15 +123,47 @@ NuGet package. Open up the package manager console and execute the following com
 Update-Package Exico.Shopify.Web.Core
 ```
 
-After that, we are sure that we are using the latest version so now lets build the project and there should not be any error while building. Now run the app and you should see something similar to this
+Now lets build the project and it should compile without error. Run the app and you should see something similar to this
 
-[pic]
+![Imgur](https://i.imgur.com/YhEm5s6.png)
 
-Once the app runs it also creates the database in the background. If I connect to my database server then I see that the database is indeed created 
+Once the app runs it also creates the database in the background. If you connect to your database server then you should see the database is indeed created 
 
-[pic]
+![Imgur](https://i.imgur.com/8t7C6Yc.png)
 
-Now we close the app for a minute. 
 
-(to be continued...)
+
+### Install our app in a Shopify development store
+
+Now we have everything set up. Lets try installing our app into a development store. Assuming that you already created an app using Shopify partner dashboard. If you do not have an app created using the partner dashboard yet, then it time now.
+
+For this demo I created one called **Exico Shopify Test App - Local Machine**
+
+I will now go to the setup of the application and walk you over my settings (you have have similar settings)
+
+![Imgur](https://i.imgur.com/wbwrfPJ.png)
+
+
+
+Our local app is running on https://localhost:44300/ so my settings look like this
+
+![Imgur](https://i.imgur.com/aaeRiNt.png)
+
+
+
+> In this above settings you can see that all these requests are going to be handled by **Shopify** controller. It is a built in controller provided by the framework. Details about this and other built in controllers can be found in the **<u>Anatomy of built in controllers</u>** page.
+
+
+
+As for the mandatory controller settings leave them blank for now.
+
+![Imgur](https://i.imgur.com/CXeUslP.png)
+
+
+
+> The framework **does** come with handlers that can handle the **mandatory** webhooks. But since we are running our app locally Shopify wont Accept the URLs  because it will have localhost in the URL. Unacceptable for Shopify but technically correct values for these above settings , in our case, are :
+>
+> ![Imgur](https://i.imgur.com/UMUjHcK.png)
+>
+> NOTE: **MandatoryWebHooks** is a built in controller.
 
