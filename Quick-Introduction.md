@@ -133,7 +133,7 @@ Once the app runs it also creates the database in the background. If you connect
 
 
 
-### Install our app in a Shopify development store
+### App settings in Shopify partner dashboard
 
 Now we have everything set up. Lets try installing our app into a development store. Assuming that you already created an app using Shopify partner dashboard. If you do not have an app created using the partner dashboard yet, then it time now.
 
