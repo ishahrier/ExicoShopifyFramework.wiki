@@ -253,11 +253,14 @@ Now if you decline the charge the framework will handle it and take appropriate 
 
 And that will be handled by the framework and will grant you immediate access to the app's dashboard.
 
-![Imgur](https://i.imgur.com/qR6ilvOh.png)
-
-And we have successfully installed our demo app running on our local machine in the development store!!! If we go back to the admin of the development store we will see that our app is listed as one of the installed apps
+![Imgur](https://i.imgur.com/qR6ilvOh.png)And we have successfully installed our demo app running on our local machine in the development store!!! If we go back to the admin of the development store we will see that our app is listed as one of the installed apps
 
 ![Imgur](https://i.imgur.com/ldEjSEQh.png)
 
 
 
+Now if you click on the app it will again take you to the dash board again. Once you are in you click on the **MyProfile** and you will see that the framework provides has nice profile page built into it. 
+
+
+
+Now click on the 
