@@ -261,6 +261,62 @@ And that will be handled by the framework and will grant you immediate access to
 
 Now if you click on the app it will again take you to the dash board again. Once you are in you click on the **MyProfile** and you will see that the framework provides has nice profile page built into it. 
 
+![Imgur](https://i.imgur.com/uUmAi0y.png)
+
+Now click on the **Support**  button and you will see the build in support page
+
+![Imgur](https://i.imgur.com/wLlo8p5.png)
+
+> Note that all (razor cshtml) views rendered by the framework are customizable. You can replace the default look and feel with custom templates. How to replace these default pages with your own pages are discussed in **Customizing views** wiki page.
 
 
-Now click on the 
+
+Now during this installation in the background the framework has already produced three emails and sent to the appreciate recipients. There are total **three** emails that are sent during the installation process
+
+1.  An email to the app developer saying that some shop (in our case *dev-3-store*) has installed our app.
+
+   ![Imgur](https://i.imgur.com/1UVhVWW.png)
+
+2. A welcome message to the store owner with default welcome message (you can customize the message according to your need, we will see the details in the settings related wiki page).
+
+   ![Imgur](https://i.imgur.com/6rADfFx.png)
+
+3. An error event email. 
+
+   ![Imgur](https://i.imgur.com/Y2RDae0.png)
+
+   Because we did not specify the uninstall or any webhook definitions in the **appsettings.Development.json**  file,
+
+   ```json
+     "WebHooks": [
+       /*{
+         "Topic": "orders/create",
+         "Callback": "callback-url"
+       } */
+     ],
+   ```
+
+   So the framework auto generated the uninstall webhook for us and it was using the app base URL setting from the database (that was seeded from the *appsettings.Development.json* file)
+
+   ```json
+     "SettingsSeed": {
+   	....
+       "APP_BASE_URL": "https://localhost:44300", /*no trailing slash*/
+       ....
+       }
+   ```
+
+   So the URL it generated was something like below and the creation of the hook failed because the URL contains **localhost** and Shopify will not allow any URL that contains **localhost** as a part call back URL for any webhooks. As a result Shopify API threw an exception and the framework notified us about this exception via email.
+
+   ```powershell
+   https://localhost:44300/AppUninstall/AppUninstalled?userId=[some-guid]
+   ```
+
+   > **AppUninstalled**  is a built in controller. We will talk about built in controllers in the *Anatomy of controllers* wiki page.
+
+
+
+So, in summary, you get all of these pages,functionalities  and many more right out of the box when you use **Exico Shopify Framework**. This framework is extremely customizable , almost anything can be replaced by your custom implementation. Please browse other wiki page and learn more!
+
+Happy coding!!
+
