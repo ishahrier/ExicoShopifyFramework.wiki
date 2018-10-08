@@ -185,5 +185,79 @@ Then choose the development store (in this the store is https://dev-3-store.mysh
 
 
 
-Hit install and it will start the installation process and the framework will take over the rest of the process
+Hitting **install app on store**  will start the installation process and the framework will take over and handle the rest of the process (assuming our demo app is still running on local machine).
+
+These are the following steps that will occur one after another as a part of the installation process and all of these steps will be handled by the **Exico Shopify Framework ** ; you do not a single line of code !
+
+
+
+First screen that appears is this
+
+![Imgur](https://i.imgur.com/qavNmosh.png)
+
+>
+>
+> The two permissions that are listed above are coming from our **appsettings.Developer.json** file's following section. Add remove permissions according to your need. 
+>
+> ```json
+>   "Permissions": [
+>     "read_inventory",
+>     "write_inventory"
+>     /* see the list here https://help.shopify.com/en/api/getting-started/authentication/oauth/scopes */
+>   ],
+> ```
+
+
+
+Now click on the **Install unlisted app** you will see this screen
+
+![Imgur](https://i.imgur.com/At6BPiBh.png)
+
+> This **Test** plan is also comming from **appsettings.Development.json** file's following section.
+>
+> ```json
+>   "PlansSeed": [
+>     {
+>       "Name": "Test",
+>       "TrialDays": 5,
+>       "IsTest": true,
+>       "DisplayOrder": 1,
+>       "Price": 0.01,
+>       "Description": "This is a test plan",
+>       "Footer": "Test footer.",
+>       "Active": true,
+>       "IsDev": false,
+>       "IsPopular": true,
+>       "PlanDefinitions": [
+>         {
+>           "OptionName": "Feature1",
+>           "OptionValue": "Value1",
+>           "Description": "Enables feature1"
+>         }
+>       ]
+>     }
+>   ],
+> ```
+>
+> When we started our app the app created this plan inside the database using this setting, in the **Plans** and **PlanDefinitions**  table and now it is being loaded from database (after first read it is cached in memory though).
+
+
+
+Now if you click in the subscribe button . Framework will handle your request and redirect you back to a new screen within the Shopify app to confirm the subscription charge
+
+![Imgur](https://i.imgur.com/18lbjTDh.png)
+
+
+
+Now if you decline the charge the framework will handle it and take appropriate step. But for our demo we will click **Approve charge ** to **complete** with the installation.
+
+And that will be handled by the framework and will grant you immediate access to the app's dashboard.
+
+![Imgur](https://i.imgur.com/qR6ilvOh.png)
+
+And we have successfully installed our demo app running on our local machine in the development store!!! If we go back to the admin of the development store we will see that our app is listed as one of the installed apps
+
+![Imgur](https://i.imgur.com/ldEjSEQh.png)
+
+
 
