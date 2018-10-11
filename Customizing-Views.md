@@ -1,14 +1,14 @@
 In this guide I will cover the following topics
-- [How to customize/override default views](https://github.com/ishahrier/ExicoShopifyFramework/wiki/4.-Customizing-Views#how-to-customizeoverride-default-views)
-- [Special view files](https://github.com/ishahrier/ExicoShopifyFramework/wiki/4.-Customizing-Views#special-view-files)
+- [How to customize/override default views](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views#how-to-customizeoverride-default-views)
+- [Special view files](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views#special-view-files)
 
 ## How to Customize/Override Default Views
 Exico Shopify Framework uses bootstrap CSS framework for styling its views. The views are razor cshtml files pre-compiled into the framework as dll. Almost each and every views that are rendered by the framework can be replaced by your own custom razor view. Each view is composed of a parent and several child views.So to change an entire page (parent view) or a single child view within the parent view all you need to know is the view name.Then create that view in your app's **views\shared** directory and you are done. 
 
 Now the question is how do you know the name of the view! 
 There are two ways to know the view name
-1. [Using the **ViewNames** class](https://github.com/ishahrier/ExicoShopifyFramework/wiki/4.-Customizing-Views#1-using-the-viewnames-class)
-2. [Using the **x-viewname** html attribute](https://github.com/ishahrier/ExicoShopifyFramework/wiki/4.-Customizing-Views#2-using-the-x-viewname-html-attribute)
+1. [Using the **ViewNames** class](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views#1-using-the-viewnames-class)
+2. [Using the **x-viewname** html attribute](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views#2-using-the-x-viewname-html-attribute)
 ### 1. Using the **ViewNames** Class
 All view names are listed in the **ViewNames** class in the [ViewBagClasses.cs](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Domain/ViewModels/ViewBagClasses.cs) file.
 
