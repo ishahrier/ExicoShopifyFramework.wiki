@@ -4,6 +4,8 @@
 - How to install the app on a actual Shopify store 
 - Walk over few built-in features of the ExicoShopifyFramework
 
+So let's start covering these above topics step-by-step.
+
 ### 1. Install the project template
 
 The easiest way to create a Shopify app using **ExicoShopifyFramework** is to use the ExicoShopifyApp project template. Open up the command prompt and type in the following command
