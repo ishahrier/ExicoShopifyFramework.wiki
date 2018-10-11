@@ -2,7 +2,7 @@ This page will describe all the settings used by the **Exico Shopify Framework**
 ---
 
 ESF (Exico Shopify Framework) uses settings in two places. 
-1. [Appsettings.json files](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#1-appsettings)
+1. [Appsettings.json files](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#1-appsettingsjson-files)
 2. [Database](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#2-database-settings)
 
 As for the **appsettings** you have two files, one is **appsettings.json** and the other one is development environment specific **appsettings.Development.json**. And they work as per the convention of the Asp Net Core framework. 
