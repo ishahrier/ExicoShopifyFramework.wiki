@@ -121,7 +121,7 @@ And we get this now
 ### 2. Using the x-viewname html attribute
 This is the easiest way for finding the view name to replace a default view with your custom view file.
 
-In the **appsettings.json/appserttings.Development.json** file there is a setting called **PrintViewname**.
+In the **appsettings.json/appserttings.Development.json** file there is a setting (in [Settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#1-appsettingsjson-files)) called **PrintViewname**.
 If you assign value **1** to that setting then Exico Shopify Framework will add a custom html attribute to every parent div of every views (razor cshtml) it renders.  Below is the screen shot of the plan/subscription choosing step showing the  subscription pricing table during installation process. It is rendering the default look for that step. But if you want to change the color, look and feel or even structure of that orange pricing table using **x-viewname** then you have to go to html source of that page.Once you are in the html source you will see **x-viewname** attributes for different divs. It will also give you an idea about two things 
 
 1. Where in the hierarchy that pricing  div is (i.e. the immediate parent is shopifychooseplan.chtml** and the root parent is the **_Layout.cshtml** )
