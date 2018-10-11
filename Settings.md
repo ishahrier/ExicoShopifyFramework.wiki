@@ -2,8 +2,8 @@ This page will describe all the settings used by the **Exico Shopify Framework**
 ---
 
 ESF (Exico Shopify Framework) uses settings in two places. 
-1. [Appsettings.json files](https://github.com/ishahrier/ExicoShopifyFramework/wiki/5.-Settings#1-appsettings)
-2. [Database](https://github.com/ishahrier/ExicoShopifyFramework/wiki/5.-Settings#2-database-settings)
+1. [Appsettings.json files](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#1-appsettings)
+2. [Database](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#2-database-settings)
 
 As for the **appsettings** you have two files, one is **appsettings.json** and the other one is development environment specific **appsettings.Development.json**. And they work as per the convention of the Asp Net Core framework. 
 
@@ -36,12 +36,12 @@ Next stop is the following section
 
 |                         |                                                              |
 | ----------------------- | ------------------------------------------------------------ |
-| **Console Enabled**     | can be either 1 or 0  enables or disables the **XConsole** respectively. **XConsole** is a command line tool that ships with **Exico Shopify Framework**. If you need to know more about the console and what can you do wit this then go to the [XConsole](https://github.com/ishahrier/ExicoShopifyFramework/wiki/6.-XConsole) wiki page. |
+| **Console Enabled**     | can be either 1 or 0  enables or disables the **XConsole** respectively. **XConsole** is a command line tool that ships with **Exico Shopify Framework**. If you need to know more about the console and what can you do wit this then go to the [XConsole](https://github.com/ishahrier/ExicoShopifyFramework/wiki/XConsole) wiki page. |
 | **AdminPassKey**        | This is used implicitly to authenticate the console with your app. |
 | **AdminPassVal**        | This is used implicitly to authenticate the console with your app.It is strongly advised that you change this value to something hard to guess as soon as possible. |
-| **WebMsgViewName**      | This is used internally as the main view by the **WebMsg** plugin. To know more about this please visit the [WebMsg](https://github.com/ishahrier/ExicoShopifyFramework/wiki/7.-WebMsg-Plugin) wiki page. |
+| **WebMsgViewName**      | This is used internally as the main view by the **WebMsg** plugin. To know more about this please visit the [WebMsg](https://github.com/ishahrier/ExicoShopifyFramework/wiki/WebMsg-Plugin) wiki page. |
 | **DbDropRecreateInDev** | This setting drops the DB and recreates it every time the app is restarted. It is helpful during the development period. And this is available only in the **appsettings.Development.json** and works only if the app is running in development environment. |
-| **PrintViewFileName**   | If value is set to **1** then the framework inserts razor view file path in the rendering div as a custom html tag **x-viewname**. This is great when you want to replace a framework default view with your own custom razor file. In those cases enabling this setting would help you to find the view name that you want to replace. More one customizing view can be found on [Customizing Views](https://github.com/ishahrier/ExicoShopifyFramework/wiki/4.-Customizing-Views) wiki page. | 
+| **PrintViewFileName**   | If value is set to **1** then the framework inserts razor view file path in the rendering div as a custom html tag **x-viewname**. This is great when you want to replace a framework default view with your own custom razor file. In those cases enabling this setting would help you to find the view name that you want to replace. More one customizing view can be found on [Customizing Views](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views) wiki page. | 
 
 ------
 
@@ -101,7 +101,7 @@ Next is database settings seed section. Although you can always directly go to t
 >Description of each setting items in the above **SettingsSeed** section can be found later in this page in the **Database Settings** section.
 ------
 
-Next we look at the Plan/Subscription data seeding setting. By default when the framework creates the database it creates two tables for plans or subscriptions management data. But it doesn't populate any of those tables. You always have the option to directly go to the database and populate plan/subscription data right in the database , or you can do it here. More about plan data and associated tables are discussed in the [Plans, App features & Subscriptions](https://github.com/ishahrier/ExicoShopifyFramework/wiki/8.-Plans,-App-Features-&-Subscriptions-Management) wiki page.
+Next we look at the Plan/Subscription data seeding setting. By default when the framework creates the database it creates two tables for plans or subscriptions management data. But it doesn't populate any of those tables. You always have the option to directly go to the database and populate plan/subscription data right in the database , or you can do it here. More about plan data and associated tables are discussed in the [Plans, App features & Subscriptions](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Plans,-App-Features-&-Subscriptions-Management) wiki page.
 
 ```json
   "PlansSeed": [
@@ -127,7 +127,7 @@ Next we look at the Plan/Subscription data seeding setting. By default when the 
   ]
 ```
 
-> At the time of writing this documentation no web admin UI is available to manage plans/features/subscriptions data. But you can do it from the [**XConsole**](https://github.com/ishahrier/ExicoShopifyFramework/wiki/6.-XConsole) using command line interface or directly in the database.
+> At the time of writing this documentation no web admin UI is available to manage plans/features/subscriptions data. But you can do it from the [**XConsole**](https://github.com/ishahrier/ExicoShopifyFramework/wiki/XConsole) using command line interface or directly in the database.
 
 ------
 
@@ -150,7 +150,7 @@ Same as **PlansSeed ** you can always go to the database directly and enter user
 
 To know more on user creation and user related information please see the [User Management](https://github.com/ishahrier/ExicoShopifyFramework/wiki/9.-User-Management) wiki page.
 
-> At the time of writing this documentation no web admin UI is available to manage users. But you can do it from the [**XConsole**](https://github.com/ishahrier/ExicoShopifyFramework/wiki/6.-XConsole) using command line interface.
+> At the time of writing this documentation no web admin UI is available to manage users. But you can do it from the [**XConsole**](https://github.com/ishahrier/ExicoShopifyFramework/wiki/XConsole) using command line interface.
 
 ------
 
@@ -187,4 +187,4 @@ If you connect to the database and query the **SystemSettings** table then you w
 
 
 
-> Please note that when the app starts the framework reads the SystemSettings table **JUST ONCE** and then it  caches the values into memory. Therefor if you change any settings in the database **SystemSettings** table directly  or via the **[XConsole](https://github.com/ishahrier/ExicoShopifyFramework/wiki/6.-XConsole)**, while the app is running, the changes won't be picked up by the app until you either restart the app or refresh the settings cache using the **[XConsole](https://github.com/ishahrier/ExicoShopifyFramework/wiki/6.-XConsole)** command.
+> Please note that when the app starts the framework reads the SystemSettings table **JUST ONCE** and then it  caches the values into memory. Therefor if you change any settings in the database **SystemSettings** table directly  or via the **[XConsole](https://github.com/ishahrier/ExicoShopifyFramework/wiki/XConsole)**, while the app is running, the changes won't be picked up by the app until you either restart the app or refresh the settings cache using the **[XConsole](https://github.com/ishahrier/ExicoShopifyFramework/wiki/XConsole)** command.
