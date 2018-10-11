@@ -1,1 +1,3 @@
-Welcome to the ExicoShopifyFramework wiki!
+# Welcome to the ExicoShopifyFramework wiki!
+
+## What is this ExicoShopifyFramework ?
