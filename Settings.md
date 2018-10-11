@@ -127,7 +127,7 @@ Next we look at the Plan/Subscription data seeding setting. By default when the 
   ]
 ```
 
-> At the time of writing this documentation no web admin UI is available to manage plans/features/subscriptions data. But you can do it from the [**XConsole**](https://github.com/ishahrier/ExicoShopifyFramework/wiki/XConsole) using command line interface or directly in the database.
+> At the time of writing this documentation no web admin UI is available to manage plans/features/subscriptions data. But you can do it from the [XConsole](https://github.com/ishahrier/ExicoShopifyFramework/wiki/XConsole) using command line interface or directly in the database.
 
 ------
 
@@ -148,9 +148,9 @@ Next we have admin user seed data setting. This section is read during the app s
 
 Same as **PlansSeed ** you can always go to the database directly and enter user/admin user data in the correct tables. But you have an opportunity to do it here in the **appsettings.json** file. 
 
-To know more on user creation and user related information please see the [User Management](https://github.com/ishahrier/ExicoShopifyFramework/wiki/9.-User-Management) wiki page.
+To know more on user creation and user related information please see the [User Management](https://github.com/ishahrier/ExicoShopifyFramework/wiki/User-Management) wiki page.
 
-> At the time of writing this documentation no web admin UI is available to manage users. But you can do it from the [**XConsole**](https://github.com/ishahrier/ExicoShopifyFramework/wiki/XConsole) using command line interface.
+> At the time of writing this documentation no web admin UI is available to manage users. But you can do it from the [XConsole](https://github.com/ishahrier/ExicoShopifyFramework/wiki/XConsole) using command line interface.
 
 ------
 
@@ -187,4 +187,4 @@ If you connect to the database and query the **SystemSettings** table then you w
 
 
 
-> Please note that when the app starts the framework reads the SystemSettings table **JUST ONCE** and then it  caches the values into memory. Therefor if you change any settings in the database **SystemSettings** table directly  or via the **[XConsole](https://github.com/ishahrier/ExicoShopifyFramework/wiki/XConsole)**, while the app is running, the changes won't be picked up by the app until you either restart the app or refresh the settings cache using the **[XConsole](https://github.com/ishahrier/ExicoShopifyFramework/wiki/XConsole)** command.
+> Please note that when the app starts the framework reads the SystemSettings table **JUST ONCE** and then it  caches the values into memory. Therefor if you change any settings in the database **SystemSettings** table directly  or via the [XConsole](https://github.com/ishahrier/ExicoShopifyFramework/wiki/XConsole), while the app is running, the changes won't be picked up by the app until you either restart the app or refresh the settings cache using the [XConsole](https://github.com/ishahrier/ExicoShopifyFramework/wiki/XConsole) command.
