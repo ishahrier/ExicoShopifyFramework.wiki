@@ -93,7 +93,7 @@ Now the only items that we will be changing in that section are
 > **ExicoShopifyFramework** uses *SendGrid* to send emails. *SendGrid* offers free plan (40k emails first 30 days then 100 emails/day) which is perfect for me especially for development phase. I  use their paid plan for other projects in production. However **ExicoShopifyFramework** is flexible enough and it allows you to write your own email sender (may be you want to use SMTP) and hook it up with the core engine. You implement a simple interface and register that as your email service and you are done. 
 
 
-Finally use same or different email addresses for the last three settings of the above list. It a quick start demo so using same email is better in my opinion. And again purpose of these settings along with all other framework settings are discussed in the [Settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/5.-Settings) wiki page.
+Finally use same or different email addresses for the last three settings of the above list. It a quick start demo so using same email is better in my opinion. And again purpose of these settings along with all other framework settings are discussed in the [Settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings) wiki page.
 
 Now one last thing, **ExicoShopifyFramework** uses a database and for my case the default connection string in the **appsettings.Developer.json** file is just perfect. If you need to change the connection string then change it; it is the very first setting of the **appsettings.Developmenr.json** file.
 
@@ -140,7 +140,7 @@ Our local app is running on https://localhost:44300/ so my settings look like th
 
 
 
-> In this above settings you can see that all these requests are going to be handled by **Shopify** controller. It is a built in controller provided by the framework. Details about this and other built in controllers can be found in the  [Anatomy of default controllers](https://github.com/ishahrier/ExicoShopifyFramework/wiki/3.-Anatomy-of-default-controllers) page.
+> In this above settings you can see that all these requests are going to be handled by **Shopify** controller. It is a built in controller provided by the framework. Details about this and other built in controllers can be found in the  [Anatomy of default controllers](https://github.com/ishahrier/ExicoShopifyFramework/wiki/built-in-controllers) page.
 
 
 
@@ -263,7 +263,7 @@ Now click on the **Support**  button and you will see the build in support page
 
 ![Imgur](https://i.imgur.com/wLlo8p5.png)
 
-> Note that all (razor cshtml) views rendered by the framework are overridable. You can replace the default look and feel with your own custom views. How to replace these default pages with your own view are discussed in [Customizing views](https://github.com/ishahrier/ExicoShopifyFramework/wiki/4.-Customizing-Views) wiki page.
+> Note that all (razor cshtml) views rendered by the framework are overridable. You can replace the default look and feel with your own custom views. How to replace these default pages with your own view are discussed in [Customizing views](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views) wiki page.
 
 
 
@@ -273,7 +273,7 @@ Now during this installation in the background the framework has already produce
 
    ![Imgur](https://i.imgur.com/1UVhVWW.png)
 
-2. A welcome message to the store owner with default welcome message (you can customize the message according to your need, we will see the details in the [settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/5.-Settings) wiki page).
+2. A welcome message to the store owner with default welcome message (you can customize the message according to your need, we will see the details in the [settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings) wiki page).
 
    ![Imgur](https://i.imgur.com/6rADfFx.png)
 
@@ -308,7 +308,7 @@ Now during this installation in the background the framework has already produce
    https://localhost:44300/AppUninstall/AppUninstalled?userId=[some-guid]
    ```
 
-   > **AppUninstalled**  is a built in controller. We will talk about built in controllers in the [Anatomy of default controllers](https://github.com/ishahrier/ExicoShopifyFramework/wiki/3.-Anatomy-of-default-controllers) wiki page.
+   > **AppUninstalled**  is a built in controller. We will talk about built in controllers in the [Anatomy of default controllers](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-controllers) wiki page.
 
 
 
