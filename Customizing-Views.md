@@ -19,20 +19,20 @@ Below is the content of the class
 ```csharp
 public class ViewNames
 {
-	public const string SCRIPT_SECTION = "scripts";
-	public const string STYLE_SECTION = "styles";
-	public string ErrorPage = "XError";
+    public const string SCRIPT_SECTION = "scripts";
+    public const string STYLE_SECTION = "styles";
+    public string ErrorPage = "XError";
 
-	public DashboardViews Dashboard { get; set; } = new DashboardViews();
-	public MetaViews Meta { get; set; } = new MetaViews();
-	public MyProfileViews MyProfile { get; set; } = new MyProfileViews();
-	public ShopifyViews Shopify { get; set; } = new ShopifyViews();
-	public WebMsgViews WebMsg { get; set; } = new WebMsgViews();
-	public NavBarViews NavBar { get; set; } = new NavBarViews();
-	public AccountViews Account { get; set; } = new AccountViews();
-	public LogoViews Logo { get; set; } = new LogoViews();
-	public HomeViews Home { get; set; } = new HomeViews();
-	public FooterViews Footer = new FooterViews();
+    public DashboardViews Dashboard { get; set; } = new DashboardViews();
+    public MetaViews Meta { get; set; } = new MetaViews();
+    public MyProfileViews MyProfile { get; set; } = new MyProfileViews();
+    public ShopifyViews Shopify { get; set; } = new ShopifyViews();
+    public WebMsgViews WebMsg { get; set; } = new WebMsgViews();
+    public NavBarViews NavBar { get; set; } = new NavBarViews();
+    public AccountViews Account { get; set; } = new AccountViews();
+    public LogoViews Logo { get; set; } = new LogoViews();
+    public HomeViews Home { get; set; } = new HomeViews();
+    public FooterViews Footer = new FooterViews();
 }
 ```
 >An instance of this **ViewNames** class is available in any controller that inherits the [Exico.Shopify.Web.Core.Controllers.BaseControllers.ABaseController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseController.cs) class and also available in the **ViewBag.Views** variable during run time.
