@@ -1,12 +1,14 @@
 In this guide I will cover the following topics
 - [How to customize/override default views](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views#how-to-customizeoverride-default-views)
 - [Special view files](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views#special-view-files)
+- Practical Examples
 
 ## How to Customize/Override Default Views
 Exico Shopify Framework uses bootstrap CSS framework for styling its views. The views are razor cshtml files pre-compiled into the framework as dll. Almost each and every views that are rendered by the framework can be replaced by your own custom razor view. Each view is composed of a parent and several child views.So to change an entire page (parent view) or a single child view within the parent view all you need to know is the view name.Then create that view in your app's **views\shared** directory and you are done. 
 
 Now the question is how do you know the name of the view! 
 There are two ways to know the view name
+
 1. [Using the **ViewNames** class](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views#1-using-the-viewnames-class)
 2. [Using the **x-viewname** html attribute](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views#2-using-the-x-viewname-html-attribute)
 ### 1. Using the **ViewNames** Class
@@ -186,3 +188,91 @@ Same goes for the JavaScript.If you write JavaScript anywhere in the _myView.csh
 }
 ```
 then your JavaScript will be placed to the bottom of the **body** tag.
+
+---
+
+Now let's talk about the **MetaView**.
+
+The content of the **MetaView** looks like this
+
+```csharp
+public class MetaViews
+{
+    public string DefaultMetaFields { get; set; } = "_DefaultMetaFields";
+    public string DefaultHeaderIncludes { get; set; } = "_DefaultHeaderIncludes";
+    public string DefaultAfterBodyIncludes { get; set; } = "_DefaultAfterBodyIncludes";
+    public string DefaultPageTitle { get; set; } = "_DefaultPageTitle";
+    public string CustomMetaFields { get; set; } = "_CustomMetaFields";
+    public string CustomHeaderIncludes { get; set; } = "_CustomHeaderIncludes";
+    public string CustomAfterBodyIncludes { get; set; } = "_CustomAfterBodyIncludes";
+}
+```
+
+
+
+To understand the **MetaViews**  class (in the [ViewBagClasses.cs](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Domain/ViewModels/ViewBagClasses.cs) file) let's look at the default [_layout.cshtml](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Views/Shared/_Layout.cshtml) file
+
+```html
+<head>
+    <!--The default implementation is "Title - App Name"-->
+    @await Html.PartialAsync(this.GetViews().Meta.DefaultPageTitle)
+    
+    <!--Includes default meta fields.It also renders _CustomMetaFields if available-->
+    @await Html.PartialAsync(this.GetViews().Meta.DefaultMetaFields)
+    
+    <!--Renders the default css files. Also renders _CustomHeaderIncludes internally if available-->
+    @await Html.PartialAsync(this.GetViews().Meta.DefaultHeaderIncludes)
+	
+    ....lines ommitted here for simplicity 
+</head>
+```
+
+Here are things that are happening
+
+- *_DefaultPageTitle.cshtml* file renders the <title>Page Title  - App Name</title>. If you need to customize it then override it. That is create a *_DefaultPageTitle.cshtml* file in your **views\shared** folder.
+- *_DefaultMetaFields.cshtml* is adding default html meta field elements. If you need add add couple more then create a *_CustomMetaFields.cshtml* in your **views\shared** folder and add them there and it will be loaded inside the *_DefaultMetaFields.cshtml* after adding the default meta tags. You can also override *_DefaultMetaFields.cshtml* for complete control of what meta-tags are added in the rendered html pages.
+- *_DefaultHeaderIncludes.cshtml* includes default CSS , if you want to load your own then override _CustomHeaderIncludes.cshtml. Note that you can even add JavaScript here as well. But for that we recomment using *_CustomAfterBodyIncludes.cshtml* discussed later
+
+- All three above are rendered inside the header tag. Except the **DefaultAfterBodyIncludes** (that is the _DefaultAfterBodyIncludes.cshtml). This one is rendered just before the end tag of the body._*DefaultAfterBodyIncludes.cshtml* mainly includes default JavaScript inside that view and after that it renders the *_CustomAfterBodyIncludes.cshtml* if available. So if you need to add few JavaScript files for your app then overriding the *_CustomAfterBodyIncludes.cshtml* (by creating it inside the **views\shared** directory) is the best way.
+
+> View all the view files source code [Here](https://github.com/ishahrier/ExicoShopifyFramework/tree/Development/eXico.Shopify.Web.Core/Views/Shared), which is by the way best way to understand the view rendering work flow.
+
+
+
+## Practical Examples
+
+#### Q: How can I add a dropdown in the navigation bar ?
+
+Very simple! Exico Shopify Framework uses bootstrap for everything. So adding a drop down menu is basically following bootstrap drop down code. However, real task here is to know what view to override! It is called **_OptionalNavMenu.cshtml**. Create a view file in your **views\shared** and paste this code snippet
+
+```html
+<li class="dropdown">
+            <a href="#" class="dropdown-toggle" data-toggle="dropdown">Dropdown <b class="caret"></b></a>
+            <ul class="dropdown-menu">
+                <li><a href="#">Test</a></li>
+                <li><a href="#">Test2</a></li>
+                <li class="divider"></li>
+                <li><a href="#">Test3</a></li>
+                <li><a href="#">Test4</a></li>
+
+            </ul>
+        </li>
+```
+
+> How do I know the name of the view ? I first went to **ViewNames** class in the [ViewBagClasses.cs](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Domain/ViewModels/ViewBagClasses.cs) file then looked for a property that has the word **Nav** in it. And I found this property 
+>
+> ```csharp
+> public NavBarViews NavBar { get; set; } = new NavBarViews();		
+> ```
+>
+>  After that I went to the definition of the **NavBarViews** class in the same file and I then found the view name
+>
+> ```csharp
+> public class NavBarViews
+> {
+>     //....removed other properties for simplicity
+>     public string OptionalNavMenu { get; set; } = "_OptionalNavMenu";
+> }	
+> ```
+>
+>
