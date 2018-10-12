@@ -310,7 +310,7 @@ Now during this installation in the background the framework has already produce
 
    > **AppUninstalled**  is a built in controller. We will talk about built in controllers in the [Built in Controllers](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-controllers) wiki page.
 
-
+---
 
 So, in summary, you get all of these pages,functionalities  and many more right out of the box when you use **Exico Shopify Framework**. This framework is extremely **customizable** and **extendable** , almost anything can be replaced by your custom implementation. Please browse other wiki pages and learn more!
 
