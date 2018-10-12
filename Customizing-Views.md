@@ -1,7 +1,7 @@
 In this guide I will cover the following topics
 - [How to customize/override default views](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views#how-to-customizeoverride-default-views)
 - [Special view files](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views#special-view-files)
-- Practical Examples
+- [Practical Examples](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views#practical-examples)
 
 ## How to Customize/Override Default Views
 Exico Shopify Framework uses bootstrap CSS framework for styling its views. The views are razor cshtml files pre-compiled into the framework as dll. Almost each and every views that are rendered by the framework can be replaced by your own custom razor view. Each view is composed of a parent and several child views.So to change an entire page (parent view) or a single child view within the parent view all you need to know is the view name.Then create that view in your app's **views\shared** directory and you are done. 
@@ -141,12 +141,12 @@ Let's go back to the [ViewNames](https://github.com/ishahrier/ExicoShopifyFramew
 ```csharp
 public class ViewNames
 {
-	public const string SCRIPT_SECTION = "scripts";
-	public const string STYLE_SECTION = "styles";
-	public string ErrorPage = "XError";
-	//......skping few lines
-	public MetaViews Meta { get; set; } = new MetaViews();
-	//......skping remaining lines
+    public const string SCRIPT_SECTION = "scripts";
+    public const string STYLE_SECTION = "styles";
+    public string ErrorPage = "XError";
+    //......skping few lines
+    public MetaViews Meta { get; set; } = new MetaViews();
+    //......skping remaining lines
 }
 ```
 
@@ -247,16 +247,15 @@ Very simple! Exico Shopify Framework uses bootstrap for everything. So adding a 
 
 ```html
 <li class="dropdown">
-            <a href="#" class="dropdown-toggle" data-toggle="dropdown">Dropdown <b class="caret"></b></a>
-            <ul class="dropdown-menu">
-                <li><a href="#">Test</a></li>
-                <li><a href="#">Test2</a></li>
-                <li class="divider"></li>
-                <li><a href="#">Test3</a></li>
-                <li><a href="#">Test4</a></li>
-
-            </ul>
-        </li>
+   <a href="#" class="dropdown-toggle" data-toggle="dropdown">Dropdown <b class="caret"></b></a>
+   <ul class="dropdown-menu">
+      <li><a href="#">Test</a></li>
+      <li><a href="#">Test2</a></li>
+      <li class="divider"></li>
+      <li><a href="#">Test3</a></li>
+      <li><a href="#">Test4</a></li>
+   </ul>
+</li>
 ```
 
 > How do I know the name of the view ? I first went to **ViewNames** class in the [ViewBagClasses.cs](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Domain/ViewModels/ViewBagClasses.cs) file then looked for a property that has the word **Nav** in it. And I found this property 
