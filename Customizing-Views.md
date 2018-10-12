@@ -174,9 +174,7 @@ For example if you have a view myView.cshtml and you want to write some css for 
 
 ```html
 @section styles{
-
 	//your awesome css
-
 } 
 ```
 
