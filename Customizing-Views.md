@@ -247,16 +247,15 @@ Very simple! Exico Shopify Framework uses bootstrap for everything. So adding a 
 
 ```html
 <li class="dropdown">
-            <a href="#" class="dropdown-toggle" data-toggle="dropdown">Dropdown <b class="caret"></b></a>
-            <ul class="dropdown-menu">
-                <li><a href="#">Test</a></li>
-                <li><a href="#">Test2</a></li>
-                <li class="divider"></li>
-                <li><a href="#">Test3</a></li>
-                <li><a href="#">Test4</a></li>
-
-            </ul>
-        </li>
+      <a href="#" class="dropdown-toggle" data-toggle="dropdown">Dropdown <b class="caret"></b></a>
+      <ul class="dropdown-menu">
+          <li><a href="#">Test</a></li>
+          <li><a href="#">Test2</a></li>
+          <li class="divider"></li>
+          <li><a href="#">Test3</a></li>
+          <li><a href="#">Test4</a></li>
+      </ul>
+</li>
 ```
 
 > How do I know the name of the view ? I first went to **ViewNames** class in the [ViewBagClasses.cs](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Domain/ViewModels/ViewBagClasses.cs) file then looked for a property that has the word **Nav** in it. And I found this property 
