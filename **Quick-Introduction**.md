@@ -182,7 +182,7 @@ Then choose the development store (in this case the store is https://dev-3-store
 
 Hitting **install app on store**  will start the installation process and the framework will take over and handle the rest of the process (assuming our demo app is still running on local machine).
 
-These are the following steps that will occur one after another as a part of the installation process and all of these steps will be handled by the **Exico Shopify Framework ** ; you do not  write a single line of code !
+These are the following steps that will occur one after another as a part of the installation process and all of these steps will be handled by the **Exico Shopify Framework** ; you do not  write a single line of code !
 
 
 
