@@ -249,7 +249,7 @@ And that will be handled by the framework as well and will grant you immediate a
 
 ### 5. Checkout few built in features that ship with the ExicoShopifyFramework
 
-And now that we have successfully installed our demo app running on our local machine in the development store!!! Let's checkout some features of the framework.To do that go to the **Apps ** section in your development store. You will find that our app is listed as installed app :-). Click on the app name and it will take you to the app **dashboard** page. 
+And now that we have successfully installed our demo app running on our local machine in the development store!!! Let's checkout some features of the framework.To do that go to the **Apps** section in your development store. You will find that our app is listed as installed app :-). Click on the app name and it will take you to the app **dashboard** page. 
 
 ![Imgur](https://i.imgur.com/ldEjSEQh.png)
 
