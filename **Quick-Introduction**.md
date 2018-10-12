@@ -97,7 +97,7 @@ Now the only items that we will be changing in that section are
 
 Finally use same or different email addresses for the last three settings of the above list. It a quick start demo so using same email is better in my opinion. And again purpose of these settings along with all other framework settings are discussed in the [Settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings) wiki page.
 
-Now one last thing, **ExicoShopifyFramework** uses a database and for my case the default connection string in the **appsettings.Developer.json** file is just perfect. If you need to change the connection string then change it; it is the very first setting of the **appsettings.Developmenr.json** file.
+Now one last thing, **ExicoShopifyFramework** uses a database and for my case the default connection string in the **appsettings.Developer.json** file is just perfect. If you need to change the connection string then change it; it is the very first setting of the **appsettings.Development.json** file.
 
 ```json
   "ConnectionStrings": {
