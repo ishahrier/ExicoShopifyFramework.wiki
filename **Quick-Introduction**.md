@@ -317,6 +317,6 @@ So, in summary, you get all of these pages,functionalities  and many more right 
 ## Conclusion
 Now so far we have seen an example Shopify App project that is using **Exico Shopify Framework**.But it doesn't do anything.That's because we haven't written anything yet. At this point the possibilities are endless. You can create any kind of app using this base project. 
 
-The framework give you [built in controllers](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers) , attributes,[subscription based access control](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Plans,-App-Features-&-Subscriptions-Management), view helpers, API helpers and many other handy tools that you can leverage so that spend your time concentrating on the app specific code rather thinking and wasting time on generic and routine stuffs.
+The framework gives you [built in controllers](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers) , attributes,[subscription based access control](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Plans,-App-Features-&-Subscriptions-Management), view helpers, API helpers and many other handy tools that you can leverage so that spend your time concentrating on the app specific code rather than thinking and wasting time on generic and routine stuffs.
 
 I will create another wiki creating a sample shopify app project very soon. Until then happy coding!!
