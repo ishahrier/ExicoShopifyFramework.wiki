@@ -267,7 +267,7 @@ Now click on the **Support**  button and you will see the build in support page
 
 
 
-Now during this installation in the background the framework has already produced three emails and sent to the appreciate recipients. There are total **three** emails that are sent during the installation process
+Now during this installation in the background the framework has already produced three emails and sent to the appropiate recipients. There are total **three** emails that are sent during the installation process
 
 1. An email to the app developer saying that some shop (in our case *dev-3-store*) has installed our app.
 
