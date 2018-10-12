@@ -20,9 +20,7 @@ public class ViewNames
 	public const string SCRIPT_SECTION = "scripts";
 	public const string STYLE_SECTION = "styles";
 	public string ErrorPage = "XError";
-	public string BuildNumber { get; set; } = "DefaultBuildNumber";
-	public string VersionInfo { get; set; } = "DefaultVersionInfo";
-	
+
 	public DashboardViews Dashboard { get; set; } = new DashboardViews();
 	public MetaViews Meta { get; set; } = new MetaViews();
 	public MyProfileViews MyProfile { get; set; } = new MyProfileViews();
@@ -144,8 +142,6 @@ public class ViewNames
 	public const string SCRIPT_SECTION = "scripts";
 	public const string STYLE_SECTION = "styles";
 	public string ErrorPage = "XError";
-	public string BuildNumber { get; set; } = "DefaultBuildNumber";
-	public string VersionInfo { get; set; } = "DefaultVersionInfo";
 	//......skping few lines
 	public MetaViews Meta { get; set; } = new MetaViews();
 	//......skping remaining lines
