@@ -133,3 +133,20 @@ As you can see I am using developer tool on chrome and I can exactly pinpoint th
 >One interesting thing, if you are okay with the pricing table structure but only want to change the CSS(may be for changing font, color etc) then you can just override the **_ShopifyChoosePlanRenderingCss.chtml** (by creating a view using the same name in the **views\shared** folder).Have your custom CSS in there and the default pricing table will be rendered using your CSS rules.
 
 ## Special View Files
+There are some views that do not render directly as view. But they do some important tasks.
+For example what if you need to add few html meta fields or what if you need to include a css in the main layour so that it is loaded for ever page?
+To address these issues the framework has some special views. They are in fact razor files but instead of directly spitting out HTML they add html non-rendering elements into your views.
+
+Let's go back to the [ViewNames]() class once again
+```csharp
+public class ViewNames
+{
+	public const string SCRIPT_SECTION = "scripts";
+	public const string STYLE_SECTION = "styles";
+	public string ErrorPage = "XError";
+	public string BuildNumber { get; set; } = "DefaultBuildNumber";
+	public string VersionInfo { get; set; } = "DefaultVersionInfo";
+	//......the rest of lines are removed....
+
+}
+```
