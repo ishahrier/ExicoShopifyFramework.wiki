@@ -1,7 +1,7 @@
 In this guide I will cover the following topics
 - [How to customize/override default views](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views#how-to-customizeoverride-default-views)
 - [Special view files](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views#special-view-files)
-- [Practical Examples](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views#practical-examples)
+- [Practical examples](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views#practical-examples)
 
 ## How to Customize/Override Default Views
 Exico Shopify Framework uses bootstrap CSS framework for styling its views. The views are razor cshtml files pre-compiled into the framework as dll. Almost each and every views that are rendered by the framework can be replaced by your own custom razor view. Each view is composed of a parent and several child views.So to change an entire page (parent view) or a single child view within the parent view all you need to know is the view name.Then create that view in your app's **views\shared** directory and you are done. 
