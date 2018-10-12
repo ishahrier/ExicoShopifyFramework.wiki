@@ -174,7 +174,7 @@ Our goal is to install our demo app in this store. Now our app is running locall
 
 
 
-Then choose the development store (in this the store is https://dev-3-store.myshopify.com) 
+Then choose the development store (in this case the store is https://dev-3-store.myshopify.com) 
 
 ![Imgur](https://i.imgur.com/0R3a4gc.png)
 
