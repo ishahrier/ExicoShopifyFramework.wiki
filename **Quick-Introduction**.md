@@ -235,7 +235,7 @@ Now click on the **Install unlisted app** you will see this screen
 
 
 
-Now if you click in the subscribe button . Framework will handle your request and redirect you back to a new screen within the Shopify app to confirm the subscription charge
+Now if you click in the subscribe button . Framework will handle your request and redirect you back to a new screen within the *store admin* to confirm the subscription charge
 
 ![Imgur](https://i.imgur.com/18lbjTDh.png)
 
