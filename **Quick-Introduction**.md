@@ -160,7 +160,7 @@ As for the mandatory controller settings leave them blank for now.
 
 
 
-Now lets do one more thing, since our app is running locally ; let's just disable **Shopify Embedded App Sdk** 
+Now lets do one more thing, let's just disable **Shopify Embedded App Sdk**  for now. Because as of yet the apps built using this framework doesn't have problem running as embedded (**I will soon have a fix for that**).
 
 ![Imgur](https://i.imgur.com/2sRNmsC.png)
 
