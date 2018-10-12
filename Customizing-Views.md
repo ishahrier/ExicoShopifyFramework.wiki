@@ -170,19 +170,23 @@ public const string STYLE_SECTION = "styles";
 ```
 They are the section names that you can use to render some CSS or JavaScript from any view. Section **styles** is rendered in the **Header** section of the page and the **scripts** section is rendered at the end of the **body** tag.
 
-For example if you have a view myView.cshtml and you want to write some css for view but you want to put it inside the **Header** tag then in your myView.cshtml view do the following
+For example if you have a view_ myView.cshtml_ and you want to write some CSS for view but you want to put it inside the **Header** tag, then in your _myView.cshtml_ file do the following
 
 ```html
 @section styles{
+  <style>
 	//your awesome css
+ </style>
 } 
 ```
 
-Same goes for the if you write anywhere in the myView.cshtm
+Same goes for the JavaScript.If you write JavaScript anywhere in the _myView.cshtm _like below
 
 ```html
 @section  scripts{
-	//your javascript code
+   <script type='text/JavaScript'>
+	//your JavaScript code
+  </script>
 }
 ```
 then your JavaScript will be placed to the bottom of the **body** tag.
