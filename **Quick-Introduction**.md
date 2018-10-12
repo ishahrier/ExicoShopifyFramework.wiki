@@ -192,7 +192,7 @@ First screen that will appear is this
 
 >
 >
->   The two permissions that are listed above are coming from our **appsettings.Developer.json** file's following section. Add remove permissions according to your need. 
+>   The two permissions that are listed above are coming from our **appsettings.Development.json** file's following section. Add remove permissions according to your need. 
 >
 > ```json
 >     "Permissions": [
