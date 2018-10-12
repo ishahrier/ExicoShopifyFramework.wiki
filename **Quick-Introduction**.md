@@ -1,7 +1,7 @@
 ## In this quick intro guide I will cover the following things
 
 - How to create a **Shopify App** project using **ExicoShopifyFramework** 
-- How to install the app on a actual Shopify store 
+- How to install the app in an actual Shopify store 
 - Walk over few built-in features of the ExicoShopifyFramework
 
 So let's start covering these above topics step-by-step.
