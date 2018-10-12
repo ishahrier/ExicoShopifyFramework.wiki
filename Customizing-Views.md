@@ -185,4 +185,4 @@ Same goes for the if you write anywhere in the myView.cshtm
 	//your javascript code
 }
 ```
-then your JavaScript will be placed to the bottom of the **body ** tag.
+then your JavaScript will be placed to the bottom of the **body** tag.
