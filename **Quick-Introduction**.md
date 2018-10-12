@@ -142,7 +142,7 @@ Our local app is running on https://localhost:44300/ so my settings look like th
 
 
 
-> In this above settings you can see that all these requests are going to be handled by **Shopify** controller. It is a built in controller provided by the framework. Details about this and other built in controllers can be found in the  [Anatomy of default controllers](https://github.com/ishahrier/ExicoShopifyFramework/wiki/built-in-controllers) page.
+> In this above settings you can see that all these requests are going to be handled by **Shopify** controller. It is a built in controller provided by the framework. Details about this and other built in controllers can be found in the  [Built in Controllers](https://github.com/ishahrier/ExicoShopifyFramework/wiki/built-in-controllers) page.
 
 
 
