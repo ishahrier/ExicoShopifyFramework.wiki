@@ -308,7 +308,7 @@ Now during this installation in the background the framework has already produce
    ```
 and the creation of the hook failed because the URL contains **localhost** and Shopify will not allow any URL that contains **localhost** as a part call back URL for any webhooks. As a result Shopify API threw an exception and the framework caught it and notified us about this exception via email.
 
-   > **AppUninstalled**  is a built in controller. We will talk about built in controllers in the [Anatomy of default controllers](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-controllers) wiki page.
+   > **AppUninstalled**  is a built in controller. We will talk about built in controllers in the [Built in Controllers](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-controllers) wiki page.
 
 
 
