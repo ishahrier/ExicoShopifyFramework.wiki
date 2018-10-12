@@ -241,7 +241,7 @@ Now if you click in the subscribe button . Framework will handle your request an
 
 
 
-Now if you decline the charge the framework will handle it and take appropriate action. But for our demo we will click **Approve charge ** to **complete** with the installation.
+Now if you decline the charge the framework will handle it and take appropriate action. But for our demo we will click **Approve charge** to **complete** with the installation.
 
 And that will be handled by the framework as well and will grant you immediate access to the app's dashboard.
 
