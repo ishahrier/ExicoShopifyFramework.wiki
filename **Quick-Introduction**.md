@@ -152,7 +152,7 @@ As for the mandatory controller settings leave them blank for now.
 
 
 
-> The framework **does** come with handlers that can handle the **mandatory** webhooks. But since we are running our app locally Shopify won't Accept the URLs  because they will have localhost in the URL. Unacceptable for Shopify but technically correct values for these above settings , in our case, are :
+> The framework **does** come with handlers that can handle the **mandatory** webhooks. But since we are running our app locally Shopify won't Accept the URLs  because they will have localhost in the URL. Unacceptable by Shopify but technically correct values for these above settings , in our case, are :
 >
 > ![Imgur](https://i.imgur.com/UMUjHcK.png)
 >
