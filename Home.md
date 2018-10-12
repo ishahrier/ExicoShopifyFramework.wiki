@@ -24,7 +24,7 @@
 This project was a personal project but I am making it open source now. I hope people can get benefitted using this project and contribute to this project and make it better day by day.
 
 
-**ANNOUNCEMENTs** 
+**ANNOUNCEMENTS** 
 
 1. I will be making a series of tutorials on the structure/source code of this framework so that any one can easily get into the source code and start contributing.
 2. I am currently writing wiki pages for this project. But it is going slow as I do not get enough time for it. But I promise to write a detailed wiki guide so that you guys can quickly get a hold of the framework and how to use it.
