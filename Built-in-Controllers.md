@@ -1,4 +1,4 @@
-There are **TWO** types of controller in **Exico Shopify Framework**. One are all abstract controllers. And the other type is the one that ship with the [ExicoShopifyApp](https://www.nuget.org/packages/ExicoShopifyApp/) template and already extends the base controllers. Lets look at these two types of controllers in depth in this guide. It will help you understand the purpose of those controllers and give you an insight on using/extending them.
+There are **TWO** types of controller in **Exico Shopify Framework**. One are all abstract controllers. And the other type is the one that ship with the [ExicoShopifyApp](https://www.nuget.org/packages/ExicoShopifyApp/) template and already extends the base controllers, I call them default controllers. Lets look at these two types of controllers in depth in this guide. It will help you understand the purpose of those controllers and give you an insight on using/extending them.
 
 ##  Base Controllers
 
