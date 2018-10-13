@@ -1,68 +1,80 @@
-## Base Controllers
+#  Base Controllers
+
+#### [ABaseController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseController.cs)
+
+This is the root abstract base controller. It inherits directly from the *AspNet core* **Controller**. This base controller is responsible for injecting default *ViewBag* items. Inherit from this class if your controller doesn't need any authentication.
+
+This controller has some interesting methods that might be useful for you
+
+```csharp
+protected virtual void AddOverrideViewsData() {}
+```
+
+If you need to add new or overwrite default some items in the **ViewBag**  (or **ViewData**) then override this method and do it there.
+
+```csharp
+public virtual void MyOnResultExecuted(ResultExecutedContext contex) { }
+```
+
+If you need to override the good old *OnResultExecuted()* then instead of overriding that do it here.
+
+```csharp
+public virtual void MyOnResultExecuting(ResultExecutingContext contex) { }
+```
+
+Override this method if you need to override *OnResultExecuting()*  .
+
+```csharp
+public virtual void MyOnActionExecuting(ActionExecutingContext context) { }
+```
+
+Override the above method instead of overriding *OnActionExecuting()*
+
+```
+public virtual void MyOnActionExecuted(ActionExecutedContext context) { }
+```
+
+Override this above method instead of overriding  *OnActionExecuted()*
+
+
+
+#### [ABaseHomeContrlller]()
 
 (WIP)
 
 
 
-## Default Controllers
+####  [ABaseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseSubscriberController.cs)  
 
-When you create a project using the the **ExicoShopifyApp** template you get the following controllers already created for you in the project's **controllers** folder.
+This abstract base controller ensures that no one can access a controller (that inherits from it) unless it is a paid valid user (store). If you create a custom controller that should be accessed only by paid and valid user (stores) then inherit from this class.
 
-- AccountController
-- DashboardController
-- HomeController
-- MandatoryWebHookController
-- MyProfileController
-- ShopifyController
-- UninstallController
+####  
 
-In this guide we will discuss these controllers and their internal methods that you can override depending on your situations. Also we will discuss that you want to create your own controller then which controller you extend and when.
+####  [ABaseAccountController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAccountController.cs) 
 
-
-
-### AccountController
-
-Account controller extends the [ABaseAccountController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAccountController.cs) controller.  Two most important things it does are **Logs in** and **Logs off** a user. Beside these two functionalities the parent class has couple of  non action virtual methods that you might want to override if you want 
+Two most important things it does are **Logs in** and **Logs off** a user. Beside these two functionalities it has couple of  non action virtual methods that you might want to override depending on your need. They are
 
 ```csharp
 public virtual async Task LogOffHappened(AppUser user) 
 ```
 
-> This is called when a user is logged off. So if you want to do something when user logs off then override this method and do it there.
+This is called when a user is logged off. So if you want to do something when user logs off then override this method and do it there.
 
 ```csharp
- public virtual async Task LogInHappened(AppUser user) 
+public virtual async Task LogInHappened(AppUser user) 
 ```
 
-> This is one called when a user (store) logs into the app. So override it if you need to do something upon user(store) login.
+This is one called when a user (store) logs into the app. So override it if you need to do something upon user(store) login.
 
 ```csharp
 public virtual async Task LoginErrorHappened(LoginViewModel data)
 ```
 
-> This one gets on in case of error during log in process. So override it if you need to know the details or take some actions in such scenarios. 
+This one gets on in case of error during log in process. So override it if you need to know the details or take some actions in such scenarios. 
 
+#### [ABaseAppDashBoardController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAppDashboardController.cs)
 
-
-This is all you have to know about account controller. 
-
-> Now the default name is *AccountController* because if of the [ACCOUNT_CONTOLLER ](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#2-database-settings) in the database setting.
-
-
-
-### DashboardController
-
-This controller inherits from [ABaseAppDashBoardController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAppDashboardController.cs) controller which also inherits from [ABaseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseSubscriberController.cs). 
-
-
-
-> [ABaseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseSubscriberController.cs)  ensures that no one can access a controller (that inherits from it) unless it is a paid valid user (store).
->
-> That why dashboard controller and couple other controller inherits from [ABaseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseSubscriberController.cs)to make sure the accessor is a valid subscribed app user.
-
-
-
- [ABaseAppDashBoardController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAppDashboardController.cs) has methods for rendering the default support page, sending support emails and showing the index page where user will land with after logging on to the app.
+This base abstract controller inherits from [ABaseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseSubscriberController.cs).This base controller has methods for rendering the default support page, sending support emails and showing the index page where user will land with after logging on to the app.
 
 Typically you do not have to override any method here. Mostly you would want to have a custom view for the controller's index action. For that you can just override the view. Know more on overriding/customizing view [here](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views).
 
@@ -82,7 +94,36 @@ This is kind of like the previous one. But sometimes you just do not suggest the
 
 
 
-For now this is all about the **DashboardController**. If you need to know more please visit the source code. 
+
+
+#  Default Controllers
+
+When you create a project using the the [ExicoShopifyApp](https://www.nuget.org/packages/ExicoShopifyApp/) template you get the following default controllers already created for you in the project's **controllers** folder.
+
+- AccountController
+- DashboardController
+- HomeController
+- MandatoryWebHookController
+- MyProfileController
+- ShopifyController
+- UninstallController
+
+
+
+In this guide we will discuss these controllers and their internal methods that you can override depending on your situations. Also we will discuss that you want to create your own controller then which controller you extend and when.
+
+
+
+### AccountController
+
+Account controller extends the **ABaseAccountController** controller.  It just inherits everything from the base class.
+
+> Now the default name is *AccountController* because if of the [ACCOUNT_CONTOLLER ](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#2-database-settings) in the database setting.
+
+
+
+### DashboardController
+
+This controller inherits from from **ABaseAppDashBoardController**. If you need to know more please visit the source code. 
 
 > The name of the controller comes from the [DASHBOARD_CONTOLLER ](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#2-database-settings) in the database setting.
-
