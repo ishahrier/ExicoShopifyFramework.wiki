@@ -32,7 +32,7 @@ public virtual void MyOnActionExecuting(ActionExecutingContext context) { }
 
 Override the above method instead of overriding *OnActionExecuting()*
 
-```
+```csharp
 public virtual void MyOnActionExecuted(ActionExecutedContext context) { }
 ```
 
