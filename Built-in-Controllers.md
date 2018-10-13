@@ -6,7 +6,7 @@ There are **TWO** types of controller in *Exico Shopify Framework*. One are all 
 
 This is the root abstract base controller. It inherits directly from the *AspNet core* **Controller**. This base controller is responsible for injecting default *ViewBag* items. Inherit from this class if your controller doesn't need any authentication.
 
-This controller has some interesting methods that might be useful for you
+This controller has some interesting methods that might be useful for you.
 
 ```csharp
 protected virtual void AddOverrideViewsData() {}
@@ -24,20 +24,19 @@ If you need to override the good old *OnResultExecuted()* then instead of overri
 public virtual void MyOnResultExecuting(ResultExecutingContext contex) { }
 ```
 
-Override this method if you need to override *OnResultExecuting()*  .
+Override this method if you need to override *OnResultExecuting()* .
 
 ```csharp
 public virtual void MyOnActionExecuting(ActionExecutingContext context) { }
 ```
 
-Override the above method instead of overriding *OnActionExecuting()*
+Override the above method instead of overriding *OnActionExecuting()*.
 
 ```csharp
 public virtual void MyOnActionExecuted(ActionExecutedContext context) { }
 ```
 
-Override this above method instead of overriding  *OnActionExecuted()*
-
+Override this above method instead of overriding  *OnActionExecuted()*.
 
 
 ### [ABaseHomeContrlller]()
