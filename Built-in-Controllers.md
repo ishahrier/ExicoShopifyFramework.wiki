@@ -6,7 +6,7 @@
 
 ## Default Controllers
 
-When you create a project using the the **ExicoShopifyApp** template you get the following controller already created for you in the project **controllers** folder.
+When you create a project using the the **ExicoShopifyApp** template you get the following controllers already created for you in the project's **controllers** folder.
 
 - AccountController
 - DashboardController
