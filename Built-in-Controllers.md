@@ -48,8 +48,6 @@ Override this above method instead of overriding  *OnActionExecuted()*
 
 This abstract base controller ensures that no one can access a controller (that inherits from it) unless it is a paid valid user (store). If you create a custom controller that should be accessed only by paid and valid user (stores) then inherit from this class.
 
-###  
-
 ###  [ABaseAccountController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAccountController.cs) 
 
 Two most important things it does are **Logs in** and **Logs off** a user. Beside these two functionalities it has couple of  non action virtual methods that you might want to override depending on your need. They are
@@ -72,7 +70,7 @@ public virtual async Task LoginErrorHappened(LoginViewModel data)
 
 This one gets on in case of error during log in process. So override it if you need to know the details or take some actions in such scenarios. 
 
-#### [ABaseAppDashBoardController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAppDashboardController.cs)
+### [ABaseAppDashBoardController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAppDashboardController.cs)
 
 This base abstract controller inherits from [ABaseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseSubscriberController.cs).This base controller has methods for rendering the default support page, sending support emails and showing the index page where user will land with after logging on to the app.
 
