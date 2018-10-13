@@ -181,7 +181,7 @@ If you connect to the database and query the **SystemSettings** table then you w
 | UNINSTALL_CONTROLLER            | Default app uninstall controller name. Default value is the built in controller called **AppUninstalled** |
 | SHOPIFY_CONTROLLER              | Default my Shopify controller name. This is controller will handle all communications between Shopify and your app. The default value is the build in controller called **Shopify** |
 | MY_PROFILE_CONTOLLER            | Default my profile controller name. This controller is responsible for display profile/account information of a paid customer. The default value is **MyProfile** while is a built in controller. |
-| DASHBOARD_CONTOLLER             | Default dashboard controller name. This is the controller that displays the landing page when a paid customer tries to access the app from their store admin. The default value is **Dashboard** which is a built in controller. |
+| DASHBOARD_CONTOLLER             | Default dashboard controller name. This is the controller that displays the landing page when a paid customer tries to access the app from their store admin. The default value is **Dashboard** which is a [built in controller](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers). |
 | SEEDER_FRAMEWORK_VERSION        | Version of the Exico Shopify Framework that created this database. Notice it is the version number not the built number. |
 | PASSWORD_SALT                   | Default user password salt. This is used by the **DefaultPasswordGenerator** to create password for subscribed users during the app installation process. |
 
