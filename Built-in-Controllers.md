@@ -1,6 +1,6 @@
-#  Base Controllers
+##  Base Controllers
 
-#### [ABaseController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseController.cs)
+### [ABaseController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseController.cs)
 
 This is the root abstract base controller. It inherits directly from the *AspNet core* **Controller**. This base controller is responsible for injecting default *ViewBag* items. Inherit from this class if your controller doesn't need any authentication.
 
@@ -38,19 +38,19 @@ Override this above method instead of overriding  *OnActionExecuted()*
 
 
 
-#### [ABaseHomeContrlller]()
+### [ABaseHomeContrlller]()
 
 (WIP)
 
 
 
-####  [ABaseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseSubscriberController.cs)  
+###  [ABaseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseSubscriberController.cs)  
 
 This abstract base controller ensures that no one can access a controller (that inherits from it) unless it is a paid valid user (store). If you create a custom controller that should be accessed only by paid and valid user (stores) then inherit from this class.
 
-####  
+###  
 
-####  [ABaseAccountController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAccountController.cs) 
+###  [ABaseAccountController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAccountController.cs) 
 
 Two most important things it does are **Logs in** and **Logs off** a user. Beside these two functionalities it has couple of  non action virtual methods that you might want to override depending on your need. They are
 
@@ -96,7 +96,7 @@ This is kind of like the previous one. But sometimes you just do not suggest the
 
 
 
-#  Default Controllers
+##  Default Controllers
 
 When you create a project using the the [ExicoShopifyApp](https://www.nuget.org/packages/ExicoShopifyApp/) template you get the following default controllers already created for you in the project's **controllers** folder.
 
