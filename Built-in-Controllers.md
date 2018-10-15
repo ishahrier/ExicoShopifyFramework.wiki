@@ -74,11 +74,14 @@ These are
 public virtual async Task UnInstallCompleted(AppUser user)
 ```
 ```csharp
-public virtual async Task UserIsDeleted(AppUser user) { }
+public virtual async Task UserIsDeleted(AppUser user) 
 ```
 
 ```csharp
-public virtual async Task CouldNotDeleteUser(AppUser user, Exception ex) { }
+public virtual async Task CouldNotDeleteUser(AppUser user, Exception ex) 
+```
+```csharp
+public virtual async Task<bool> SendUninstallEmail(AppUser user)
 ```
 
 ### ABaseHomeController
