@@ -1,20 +1,25 @@
 (WIP)
 
 There are **TWO** types of controller in *Exico Shopify Framework*. 
-
-- All abstract **base controllers**. 
-- And the other type is the ones that ship with the [ExicoShopifyApp](https://www.nuget.org/packages/ExicoShopifyApp/) template and already extend the base controllers; I call them **default controllers**. 
+ - All abstract **base controllers**. 
+ - And the other type is the ones that ship with the [ExicoShopifyApp](https://www.nuget.org/packages/ExicoShopifyApp/) template and already extend the base controllers; I call them **default controllers**. 
 
 Lets look at these two types of controllers in depth in this guide. It will help you understand the purpose of those controllers and give you an insight on using/extending them.
 
-## Base Controllers
+##  Base Controllers
 
 - [ABaseController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseController.cs)
+
 - [ABaseHomeController]( https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseHomeController.cs)
+
 - [ABaseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseSubscriberController.cs)  
+
 - [ABaseMyProfileController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseMyProfileController.cs)
+
 - [ABaseAccountController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAccountController.cs) 
+
 - [ABaseAppDashBoardController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAppDashboardController.cs)
+
 
 ### ABaseController
 
@@ -51,6 +56,7 @@ public virtual void MyOnActionExecuted(ActionExecutedContext context) { }
 ```
 
 Override this above method instead of overriding  *OnActionExecuted()*.
+
 
 ### ABaseHomeController
 
@@ -112,11 +118,24 @@ This one gets on in case of error during log in process. So override it if you n
 
 ### ABaseAppDashBoardController
 
-This base abstract controller inherits from [ABaseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseSubscriberController.cs).This base controller has methods for rendering the default support page, sending support emails and showing the index page where user will land with after logging on to the app.
+This base abstract controller inherits from [ABaseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseSubscriberController.cs).This base controller has methods for rendering  support page, sending support emails and showing the index page where user will land right after logging in to the app. The related action methods are 
 
-Typically you do not have to override any method here. Mostly you would want to have a custom view for the controller's index action. For that you can just override the view. Know more on overriding/customizing view [here](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views).
+```csharp
+public virtual async Task<IActionResult> Index()
+public virtual async Task<IActionResult> Support()
+```
 
-There are also two interesting action method in this controller that deserve a little bit attention.
+Typically you do not have to override any method here. Here is the default look of the *Index()* method.
+
+![](https://github.com/ishahrier/images/blob/master/dashboard.png)
+
+And here is the default support page. For most people this support page is more than enough.
+
+![](https://github.com/ishahrier/images/blob/master/support.png)
+
+But in case you want to change the look and feel of any of the pages above, visit the [Customizing Views](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views) wiki page.
+
+There are also more two interesting action method in this controller that deserve a little bit attention.
 
 ```csharp
 public virtual async Task<IActionResult> ConsiderUpgradingPlan()
@@ -152,7 +171,7 @@ public virtual async Task<ActionResult> ChangePlan(bool proceed = false)
 
 > If the user is admin or the user IP is marked  as **Privileged IP** (see the [database settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#2-database-settings)) then the the user is able to downgrade the plan as well.
 
-## Default Controllers
+##  Default Controllers
 
 When you create a project using the the [ExicoShopifyApp](https://www.nuget.org/packages/ExicoShopifyApp/) template you get the following default controllers already created for you in the project's **controllers** folder.
 
