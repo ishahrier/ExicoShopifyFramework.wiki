@@ -126,7 +126,7 @@ public virtual async Task<IActionResult> Support()
 
 Typically you do not have to override any method here. Here is the default look of the *Index()* method.
 
-![](https://github.com/ishahrier/images/blob/master/dashboard.png)
+<kbd>![](https://github.com/ishahrier/images/blob/master/dashboard.png)</kbd>
 
 And here is the default support page. For most people this support page is more than enough.
 
