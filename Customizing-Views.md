@@ -59,7 +59,7 @@ Now back to our exercise, if we we want to replace the default content of the _M
 
 When the app is installed on a store for the first time and you access it from store admin, it takes you to **dashboard\index** and you see this view
 
-![Imgur](https://i.imgur.com/qR6ilvO.png)
+<kbd>![Imgur](https://i.imgur.com/qR6ilvO.png)</kbd>
 
 Well this page already tells you do create a view called **_DashboardIndexDefaultContent.cshtml** in that **views\shared** directory to replace the content. We can blindly do that or we can dig a little deeper. Let's pretend that we do not know the name of the view. Let's do it step by step to find it out
 
@@ -112,11 +112,11 @@ public class DashboardViews
 
 Now lets create a view  **_DashboardIndexDefaultContent.cshtml** in our app's **views\shared folder** 
 
-![Imgur](https://i.imgur.com/o5rjLPN.png)
+<kbd>![Imgur](https://i.imgur.com/o5rjLPN.png)</kbd>
 
 And we get this now
 
-![Imgur](https://i.imgur.com/6U1VWzx.png)
+<kbd>![Imgur](https://i.imgur.com/6U1VWzx.png)</kbd>
 
 ### 2. Using the x-viewname html attribute
 This is the easiest way for finding the view name to replace a default view with your custom view file.
@@ -127,7 +127,7 @@ If you assign value **1** to that setting then Exico Shopify Framework will add 
 1. Where in the hierarchy that pricing  div is (i.e. the immediate parent is shopifychooseplan.chtml** and the root parent is the **_Layout.cshtml** )
 2. What is the name of the view that you should use to create a new view in order to override the default one.
 
-![Imgur](https://i.imgur.com/uFSmmu7.png)
+<kbd>![Imgur](https://i.imgur.com/uFSmmu7.png)</kbd>
 As you can see I am using developer tool on chrome and I can exactly pinpoint that orange div using **inspect** tool. And once I select it I can see that the view that is responsible for rendering the orange pricing div is called **_ShopifyChoosePlanRenderer.cshtml**. Now if I create a view named **_ShopifyChoosePlanRenderer.cshtml** in my **views\shared** directory then system will use your view instead of the default orange pricing table.
 
 >One interesting thing, if you are okay with the pricing table structure but only want to change the CSS(may be for changing font, color etc) then you can just override the **_ShopifyChoosePlanRenderingCss.chtml** (by creating a view using the same name in the **views\shared** folder).Have your custom CSS in there and the default pricing table will be rendered using your CSS rules.
