@@ -127,6 +127,9 @@ This base abstract controller inherits from [ABaseSubscriberController](https://
 
 ```csharp
 public virtual async Task<IActionResult> Index()
+```
+
+```csharp
 public virtual async Task<IActionResult> Support()
 ```
 
