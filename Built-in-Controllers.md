@@ -11,12 +11,12 @@ Lets look at these two types of controllers in depth in this guide. It will help
 
 - [ABaseController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasecontroller)  ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseController.cs))
 - [ABaseUninstalledController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abaseappuninstalledcontroller) ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAppUninstallController.cs ))
-- ABaseHomeController ([source]( https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseHomeController.cs))
-- ABaseAuthorizedController ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAuthorizedController.cs))
-- ABaseSubscriberController ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseSubscriberController.cs)  )
-- ABaseMyProfileController ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseMyProfileController.cs))
-- ABaseAccountController ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAccountController.cs) )
-- ABaseAppDashBoardController ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAppDashboardController.cs))
+- [ABaseHomeController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasehomecontroller) ([source]( https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseHomeController.cs))
+- [ABaseAuthorizedController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abaseauthorizedcontroller) ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAuthorizedController.cs))
+- [ABaseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasesubscribercontroller) ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseSubscriberController.cs)  )
+- [ABaseMyProfileController](abasemyprofilecontroller) ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseMyProfileController.cs))
+- [ABaseAccountController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abaseaccountcontroller) ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAccountController.cs) )
+- [ABaseAppDashBoardController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abaseappdashboardcontroller) ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAppDashboardController.cs))
 
 ### ABaseController
 
