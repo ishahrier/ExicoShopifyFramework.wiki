@@ -67,7 +67,7 @@ from the database. It doesn't delete any other user data unless and until those 
 One important thing to remember is, shopify expects a 200 (OK) from our app's side no matter what. That's why this method 
 try catch extensively, handles error/exception gracefully  and make sure a 200 (OK) is being returned to the Shopify server/caller.
 
-However during the un-installation process it call few abstract methods to give you a chance of doing additional tasks during the removal of the user (store) account.
+However during the un-installation process it call few virtual methods to give you a chance of doing additional tasks during the removal of the user (store) account by overriding them.
 
 These are
 ```csharp
