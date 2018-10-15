@@ -130,7 +130,7 @@ Typically you do not have to override any method here. Here is the default look 
 
 And here is the default support page. For most people this support page is more than enough.
 
-![](https://github.com/ishahrier/images/blob/master/support.png)
+<kbd>![](https://github.com/ishahrier/images/blob/master/support.png)</kbd>
 
 But in case you want to change the look and feel of any of the pages above, visit the [Customizing Views](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views) wiki page.
 
@@ -160,7 +160,7 @@ public virtual async Task<ActionResult> Index()
 
 This *Index()* method generates the the profile data (store name, billing info etc) of a subscribed user. The default look and feel of it is like below (but you can always [customize](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views) it.)
 
-![](https://github.com/ishahrier/images/blob/master/profile.png)
+<kbd>![](https://github.com/ishahrier/images/blob/master/profile.png)</kbd>
 
 ```csharp
 public virtual async Task<ActionResult> ChangePlan(bool proceed = false)
