@@ -28,7 +28,7 @@ This controller has some interesting methods that might be useful for you.
 protected virtual void AddOverrideViewsData() {}
 ```
 
-If you need to add new or overwrite default some items in the **ViewBag**  (or **ViewData**) then override this method and do it there.
+If you need to add new or overwrite any default items of the **ViewBag**  (or **ViewData**) then override this method and do it there.
 
 ```csharp
 public virtual void MyOnResultExecuted(ResultExecutedContext contex) { }
