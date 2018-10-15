@@ -14,7 +14,7 @@ The easiest way to create a Shopify app using **ExicoShopifyFramework** is to us
 dotnet new -i ExicoShopifyApp
 ```
 
-![Imgur](https://i.imgur.com/yymS3FP.png)
+<kbd>![Imgur](https://i.imgur.com/yymS3FP.png)</kbd>
 
 Now type in 
 
@@ -24,7 +24,7 @@ dotnet new
 
 And you should see that new **dotnet core**  project template has been added to your system called **ExicoShopifyApp**
 
-![Imgur](https://i.imgur.com/lCzJvLV.png)
+<kbd>![Imgur](https://i.imgur.com/lCzJvLV.png)</kbd>
 
 
 
@@ -36,13 +36,13 @@ dotnet new ExicoShopifyApp
 
 The result would be something like this (I created the project inside an empty folder called demo; so my project name is demo.csproj)
 
-![Imgur](https://i.imgur.com/WEgmcMW.png)
+<kbd>![Imgur](https://i.imgur.com/WEgmcMW.png)</kbd>
 
 
 
 Now lets open the project in Visual studio 2017 (you can use any editor)  and have a look at the structure of the project
 
-![Imgur](https://i.imgur.com/atamkOi.png)
+<kbd>![Imgur](https://i.imgur.com/atamkOi.png)</kbd>
 
 ### 2. Making minimum changes to the appsettings
 
@@ -75,7 +75,7 @@ Now the only items that we will be changing in that section are
 
 - API_KEY (get it from the app setup page within the Shopify partner dashboard)
 
-  ![Imgur](https://i.imgur.com/7EzdNqn.png)
+<kbd>  ![Imgur](https://i.imgur.com/7EzdNqn.png)</kbd>
 
 - SEND_GRID_API_KEY ([SendGrid](https://sendgrid.com))
 
@@ -112,12 +112,11 @@ Update-Package Exico.Shopify.Web.Core
 
 Now lets build the project and it should compile without error. Run the app and you should see something similar to this
 
-![Imgur](https://i.imgur.com/YhEm5s6.png)
+<kbd>![Imgur](https://i.imgur.com/YhEm5s6.png)</kbd>
 
 Once the app runs it also creates the database in the background. If you connect to your database server then you should see the database is indeed created 
 
-![Imgur](https://i.imgur.com/8t7C6Yc.png)
-
+<kbd>![Imgur](https://i.imgur.com/8t7C6Yc.png)</kbd>
 
 
 ### 4. App settings in the Shopify partner dashboard
@@ -128,13 +127,13 @@ For this demo I created one called **Exico Shopify Test App - Local Machine**
 
 I will now go to the setup of the application and walk you over my settings (you should have similar settings for for yours)
 
-![Imgur](https://i.imgur.com/wbwrfPJ.png)
+<kbd>![Imgur](https://i.imgur.com/wbwrfPJ.png)</kbd>
 
 
 
 Our local app is running on https://localhost:44300/ so my settings look like this
 
-![Imgur](https://i.imgur.com/aaeRiNt.png)
+<kbd>![Imgur](https://i.imgur.com/aaeRiNt.png)</kbd>
 
 
 
@@ -144,13 +143,13 @@ Our local app is running on https://localhost:44300/ so my settings look like th
 
 As for the mandatory controller settings leave them blank for now.
 
-![Imgur](https://i.imgur.com/CXeUslP.png)
+<kbd>![Imgur](https://i.imgur.com/CXeUslP.png)</kbd>
 
 
 
 > The framework **does** come with handlers that can handle the **mandatory** webhooks. But since we are running our app locally Shopify won't Accept the URLs  because they will have localhost in the URL. Unacceptable by Shopify but technically correct values for these above settings , in our case, are :
 >
-> ![Imgur](https://i.imgur.com/UMUjHcK.png)
+> <kbd>![Imgur](https://i.imgur.com/UMUjHcK.png)</kbd>
 >
 > NOTE: **MandatoryWebHooks** is a built in controller.
 
@@ -158,7 +157,7 @@ As for the mandatory controller settings leave them blank for now.
 
 Now lets do one more thing, let's just disable **Shopify Embedded App Sdk**  for now. Because as of yet apps built using this framework have problem running as embedded (**I will soon have a fix for that**).
 
-![Imgur](https://i.imgur.com/2sRNmsC.png)
+<kbd>![Imgur](https://i.imgur.com/2sRNmsC.png)</kbd>
 
 ### 4. Let's install the app
 
@@ -166,13 +165,13 @@ In this step you need to create a development store if you do not have one alrea
 
 Our goal is to install our demo app in this store. Now our app is running locally and it is not listed in the app store yet. So we need to install this manually. To install it manually on a development store do the following steps from the app setup page **More Actions->Install on development store**
 
-![Imgur](https://i.imgur.com/OVP8xfs.png)
+<kbd>![Imgur](https://i.imgur.com/OVP8xfs.png)</kbd>
 
 
 
 Then choose the development store (in this case the store is https://dev-3-store.myshopify.com) 
 
-![Imgur](https://i.imgur.com/0R3a4gc.png)
+<kbd>![Imgur](https://i.imgur.com/0R3a4gc.png)</kbd>
 
 
 
@@ -184,7 +183,7 @@ These are the following steps that will occur one after another as a part of the
 
 First screen that will appear is this
 
-![Imgur](https://i.imgur.com/qavNmosh.png)
+<kbd>![Imgur](https://i.imgur.com/qavNmosh.png)</kbd>
 
 >
 >
@@ -203,7 +202,7 @@ First screen that will appear is this
 
 Now click on the **Install unlisted app** you will see this screen
 
-![Imgur](https://i.imgur.com/At6BPiBh.png)
+<kbd>![Imgur](https://i.imgur.com/At6BPiBh.png)</kbd>
 
 > This **Test** plan is also coming from **appsettings.Development.json** file's following section.
 >
@@ -237,7 +236,7 @@ Now click on the **Install unlisted app** you will see this screen
 
 Now if you click in the subscribe button . Framework will handle your request and redirect you back to a new screen within the *store admin* to confirm the subscription charge
 
-![Imgur](https://i.imgur.com/18lbjTDh.png)
+<kbd>![Imgur](https://i.imgur.com/18lbjTDh.png)</kbd>
 
 
 
@@ -245,23 +244,23 @@ Now if you decline the charge the framework will handle it and take appropriate 
 
 And that will be handled by the framework as well and will grant you immediate access to the app's dashboard.
 
-![Imgur](https://i.imgur.com/qR6ilvOh.png)
+<kbd>![Imgur](https://i.imgur.com/qR6ilvOh.png)</kbd>
 
 ### 5. Checkout few built in features that ship with the ExicoShopifyFramework
 
 And now that we have successfully installed our demo app running on our local machine in the development store!!! Let's checkout some features of the framework.To do that go to the **Apps** section in your development store. You will find that our app is listed as installed app :-). Click on the app name and it will take you to the app **dashboard** page. 
 
-![Imgur](https://i.imgur.com/ldEjSEQh.png)
+<kbd>![Imgur](https://i.imgur.com/ldEjSEQh.png)</kbd>
 
 
 
 Now back to the app. Once you are in the app dashboard please click on the **MyProfile** and you will see that the framework provides a nice profile page that is built into it. 
 
-![Imgur](https://i.imgur.com/uUmAi0y.png)
+<kbd>![Imgur](https://i.imgur.com/uUmAi0y.png)</kbd>
 
 Now click on the **Support**  button and you will see the build in support page
 
-![Imgur](https://i.imgur.com/wLlo8p5.png)
+<kbd>![Imgur](https://i.imgur.com/wLlo8p5.png)</kbd>
 
 > Note that all (razor cshtml) views rendered by the framework are overridable. You can replace the default look and feel with your own custom views. How to replace these default pages with your own view are discussed in [Customizing views](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views) wiki page.
 
@@ -271,15 +270,15 @@ Now during this installation in the background the framework has already produce
 
 1. An email to the app developer saying that some shop (in our case *dev-3-store*) has installed our app.
 
-   ![Imgur](https://i.imgur.com/1UVhVWW.png)
+<kbd>   ![Imgur](https://i.imgur.com/1UVhVWW.png)</kbd>
 
 2. A welcome message to the store owner with default welcome message (you can customize the message according to your need, we will see the details in the [settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings) wiki page).
 
-   ![Imgur](https://i.imgur.com/6rADfFx.png)
+<kbd>   ![Imgur](https://i.imgur.com/6rADfFx.png)</kbd>
 
 3. An error event email. 
 
-   ![Imgur](https://i.imgur.com/Y2RDae0.png)
+<kbd>   ![Imgur](https://i.imgur.com/Y2RDae0.png)</kbd>
 
    Because we did not specify the uninstall or any webhook definitions in the **appsettings.Development.json**  file,
 
