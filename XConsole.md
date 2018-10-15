@@ -2,4 +2,4 @@
 ![](https://github.com/ishahrier/images/blob/master/xconsole.png)
 
 
-(WIP)
+(to be continued..)
