@@ -56,7 +56,30 @@ Override this above method instead of overriding  *OnActionExecuted()*.
 
 ### ABaseAppUninstalledController
 
-(to be continued)
+This abstract base controller directly inherits from the ABaseController. It has couple of interesting methods.
+First one is 
+```csharp
+public virtual async Task<IActionResult> AppUninstalled(string userId)
+```
+This method is called by Shopify when a user (store) uninstall your app. This method takes care of removing user (store)
+from the database. It doesn't delete any other user data unless and until those data in separate tables are linked with the user table with user id foreign keys.
+
+One important thing to remember is, shopify expects a 200 (OK) from our app's side no matter what. That's why this method 
+try catch extensively, handles error/exception gracefully  and make sure a 200 (OK) is being returned to the Shopify server/caller.
+
+However during the un-installation process it call few abstract methods to give you a chance of doing additional tasks during the removal of the user (store) account.
+
+These are
+```csharp
+public virtual async Task UnInstallCompleted(AppUser user)
+```
+```csharp
+public virtual async Task UserIsDeleted(AppUser user) { }
+```
+
+```csharp
+public virtual async Task CouldNotDeleteUser(AppUser user, Exception ex) { }
+```
 
 ### ABaseHomeController
 
