@@ -110,6 +110,8 @@ public virtual async Task LoginErrorHappened(LoginViewModel data)
 
 This one gets called in case of error during log in process. So override it if you need to know the details or take some actions in such scenarios. 
 
+> Note that **LogInHappened** and **LoginErrorHappened**  are called only when the user is logging using the login box. That is when the user is manually entering the user name and password. And not when user is logging in implicitly (automatically) by clicking on the app name from the store admin.
+
 ### ABaseAppDashBoardController
 
 This base abstract controller inherits from [ABaseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseSubscriberController.cs).This base controller has methods for rendering  support page, sending support emails and showing the index page where user will land right after logging in to the app. The related action methods are 
