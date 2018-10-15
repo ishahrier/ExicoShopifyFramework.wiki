@@ -62,7 +62,7 @@ Override this above method instead of overriding  *OnActionExecuted()*.
 
 ### ABaseHomeController
 
-This controller is used to provide a landing page for non-subscribed users (stores). You do not need to be authenticated to view the landing page (*home/index*). 
+This controller is used to provide a landing page mainly for unpaid and not yet logged in users (stores). You do not need to be authenticated to view the landing page (*home/index*). 
 
 *ABaseHomeController* extends the *ABaseController* and provides two interesting methods
 
