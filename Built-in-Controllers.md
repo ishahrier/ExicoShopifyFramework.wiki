@@ -1,4 +1,4 @@
-(WIP)
+(Wiki work in progress....)
 
 There are **TWO** types of controller in *Exico Shopify Framework*. 
 
@@ -10,6 +10,7 @@ Lets look at these two types of controllers in depth in this guide. It will help
 ## Base Controllers
 
 - ABaseController  ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseController.cs))
+- ABaseUninstalledController ([source](ABaseAppUninstallController ))
 - [ABaseHomeController]( https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseHomeController.cs)
 - [ABaseAuthorizedController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAuthorizedController.cs)
 - [ABaseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseSubscriberController.cs)  
@@ -55,13 +56,9 @@ Override this above method instead of overriding  *OnActionExecuted()*.
 
 
 
-### ABaseAuthorizedController
+### ABaseAppUninstalledController
 
-This abstract base class ensures that any controller that extends it is only available to **Authorized** user (store). This controller itself inherits from *ABaseController*.
-
-> Note that authorized doesn't necessarily refer to a valid paying subscribed user.
-
-
+(to be continued)
 
 ### ABaseHomeController
 
@@ -89,7 +86,11 @@ you want anyone who access the app directly go to the dashboard , if logged, els
 
 In that case you might want to override the *index()* method and do the redirect to the *Dashboard/Index* .
 
+### ABaseAuthorizedController
 
+This abstract base class ensures that any controller that extends it is only available to **Authorized** user (store). This controller itself inherits from *ABaseController*.
+
+> Note that authorized doesn't necessarily refer to a valid paying subscribed user.
 
 ### ABaseSubscriberController
 
