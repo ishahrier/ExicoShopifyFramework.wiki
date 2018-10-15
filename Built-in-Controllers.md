@@ -9,10 +9,17 @@ Lets look at these two types of controllers in depth in this guide. It will help
 ##  Base Controllers
 
 - [ABaseController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseController.cs)
+
+- [ABaseHomeController]( https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseHomeController.cs)
+
 - [ABaseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseSubscriberController.cs)  
+
+- [ABaseMyProfileController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseMyProfileController.cs)
+
 - [ABaseAccountController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAccountController.cs) 
+
 - [ABaseAppDashBoardController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAppDashboardController.cs)
-- [ABaseHomeContrlller]()
+
 
 ### ABaseController
 
@@ -51,9 +58,31 @@ public virtual void MyOnActionExecuted(ActionExecutedContext context) { }
 Override this above method instead of overriding  *OnActionExecuted()*.
 
 
-### ABaseHomeContrlller
+### ABaseHomeController
 
-(WIP)
+This controller is used to provide a landing page for non-subscribed users (stores). You do not need to be authenticated to view the landing page (*home/index*). 
+
+*ABaseHomeController* extends the *ABaseController* and provides two interesting methods
+
+```csharp
+public virtual async Task<ActionResult> Index()
+```
+
+This above method generates the home page. 
+
+```csharp
+public virtual async Task<IActionResult> Error()
+```
+
+This method generates the [ErrorViewModel](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Domain/ViewModels/ErrorViewModel.cs) and renders the error view (*XError.cshtml*) if theres an error within the system during runtime.
+
+You can always override any of those if needed. Usually you do not need to override the *Error()*
+
+action method. But occasionally you might want to override the *Index()* method. An example can be 
+
+you want anyone who access the app directly go to the dashboard , if logged, else show the login screen.
+
+In that case you might want to override the *index()* method and do the redirect to the *Dashboard/Index* .
 
 
 
@@ -61,9 +90,11 @@ Override this above method instead of overriding  *OnActionExecuted()*.
 
 This abstract base controller ensures that no one can access a controller (that inherits from it) unless it is a paid valid user (store). If you create a custom controller that should be accessed only by paid and valid user (stores) then inherit from this class.
 
+
+
 ### ABaseAccountController
 
-Two most important things it does are **Logs in** and **Logs off** a user. Beside these two functionalities it has couple of  non action virtual methods that you might want to override depending on your need. They are
+Two most important things it does are **Logs in** and **Logs off** a user (store). Beside these two functionalities it has couple of  non action virtual methods that you might want to override depending on your need. They are
 
 ```csharp
 public virtual async Task LogOffHappened(AppUser user) 
@@ -83,6 +114,8 @@ public virtual async Task LoginErrorHappened(LoginViewModel data)
 
 This one gets on in case of error during log in process. So override it if you need to know the details or take some actions in such scenarios. 
 
+
+
 ### ABaseAppDashBoardController
 
 This base abstract controller inherits from [ABaseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseSubscriberController.cs).This base controller has methods for rendering the default support page, sending support emails and showing the index page where user will land with after logging on to the app.
@@ -95,7 +128,7 @@ There are also two interesting action method in this controller that deserve a l
 public virtual async Task<IActionResult> ConsiderUpgradingPlan()
 ```
 
-This is called and a default view is rendered in cases where system detects that the current plan is not enough for the for a particular request. You can always redirect to this method from anywhere if you would like to tell user that he/she should consider upgrading the app subscription plan. 
+This is called and a default view is rendered in cases where system detects that the current plan is not enough for the for a particular request. You can always redirect to this method from anywhere if you would like to tell user (store) that he/she should consider upgrading the app subscription plan. 
 
 ```csharp
 public virtual async Task<IActionResult> PlanDoesNotAllow()
@@ -104,6 +137,22 @@ public virtual async Task<IActionResult> PlanDoesNotAllow()
 This is kind of like the previous one. But sometimes you just do not suggest the user to upgrade the plan, but want to be a bit straight forward and tell him request got cancelled 9to do something) because your plan doesn't support it.
 
 
+
+### ABaseMyProfileController
+
+This controller extends *ABAseSubscriberController* that means no one can access this controller except paid valid subscribed (to a valid billing plan) users (stores). It has two interesting action methods
+
+```csharp
+public virtual async Task<ActionResult> Index()	
+```
+
+This *Index()* method generates the the profile data (store name, billing info etc) of a subscribed user. The default look and feel of it is like below (but you can always customize it. See here)
+
+![](https://github.com/ishahrier/images/blob/master/profile.png)
+
+```csharp
+public virtual async Task<ActionResult> ChangePlan(bool proceed = false)
+```
 
 
 
