@@ -78,13 +78,7 @@ public virtual async Task<IActionResult> Error()
 
 This method generates the [ErrorViewModel](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Domain/ViewModels/ErrorViewModel.cs) and renders the error view (*XError.cshtml*) if theres an error within the system during runtime.
 
-You can always override any of those if needed. Usually you do not need to override the *Error()*
-
-action method. But occasionally you might want to override the *Index()* method. An example can be 
-
-you want anyone who access the app directly go to the dashboard , if logged, else show the login screen.
-
-In that case you might want to override the *index()* method and do the redirect to the *Dashboard/Index* .
+You can always override any of those if needed. Usually you do not need to override the *Error()* action method. But occasionally you might want to override the *Index()* method. An example can be you want anyone who access the app directly go to the dashboard , if logged, else show the login screen.In that case you might want to override the *Index()* method and do the redirect to the *Dashboard/Index* .
 
 ### ABaseAuthorizedController
 
