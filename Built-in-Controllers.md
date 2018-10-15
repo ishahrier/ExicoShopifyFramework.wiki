@@ -1,25 +1,21 @@
 (WIP)
 
 There are **TWO** types of controller in *Exico Shopify Framework*. 
- - All abstract **base controllers**. 
- - And the other type is the ones that ship with the [ExicoShopifyApp](https://www.nuget.org/packages/ExicoShopifyApp/) template and already extend the base controllers; I call them **default controllers**. 
+
+- All abstract **base controllers**. 
+- And the other type is the ones that ship with the [ExicoShopifyApp](https://www.nuget.org/packages/ExicoShopifyApp/) template and already extend the base controllers; I call them **default controllers**. 
 
 Lets look at these two types of controllers in depth in this guide. It will help you understand the purpose of those controllers and give you an insight on using/extending them.
 
-##  Base Controllers
+## Base Controllers
 
-- [ABaseController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseController.cs)
-
+- ABaseController  ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseController.cs))
 - [ABaseHomeController]( https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseHomeController.cs)
-
+- [ABaseAuthorizedController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAuthorizedController.cs)
 - [ABaseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseSubscriberController.cs)  
-
 - [ABaseMyProfileController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseMyProfileController.cs)
-
 - [ABaseAccountController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAccountController.cs) 
-
 - [ABaseAppDashBoardController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAppDashboardController.cs)
-
 
 ### ABaseController
 
@@ -56,6 +52,15 @@ public virtual void MyOnActionExecuted(ActionExecutedContext context) { }
 ```
 
 Override this above method instead of overriding  *OnActionExecuted()*.
+
+
+
+### ABaseAuthorizedController
+
+This abstract base class ensures that any controller that extends it is only available to **Authorized** user (store). This controller itself inherits from *ABaseController*.
+
+> Note that authorized doesn't necessarily refer to a valid paying subscribed user.
+
 
 
 ### ABaseHomeController
@@ -171,7 +176,7 @@ public virtual async Task<ActionResult> ChangePlan(bool proceed = false)
 
 > If the user is admin or the user IP is marked  as **Privileged IP** (see the [database settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#2-database-settings)) then the the user is able to downgrade the plan as well.
 
-##  Default Controllers
+## Default Controllers
 
 When you create a project using the the [ExicoShopifyApp](https://www.nuget.org/packages/ExicoShopifyApp/) template you get the following default controllers already created for you in the project's **controllers** folder.
 
