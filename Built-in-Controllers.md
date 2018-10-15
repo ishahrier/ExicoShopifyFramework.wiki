@@ -54,8 +54,6 @@ public virtual void MyOnActionExecuted(ActionExecutedContext context) { }
 
 Override this above method instead of overriding  *OnActionExecuted()*.
 
-
-
 ### ABaseAppUninstalledController
 
 (to be continued)
@@ -78,19 +76,17 @@ public virtual async Task<IActionResult> Error()
 
 This method generates the [ErrorViewModel](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Domain/ViewModels/ErrorViewModel.cs) and renders the error view (*XError.cshtml*) if theres an error within the system during runtime.
 
-You can always override any of those if needed. Usually you do not need to override the *Error()* action method. But occasionally you might want to override the *Index()* method. An example can be you want anyone who access the app directly go to the dashboard , if logged, else show the login screen.In that case you might want to override the *Index()* method and do the redirect to the *Dashboard/Index* .
+You can always override any of these above two action methods if needed. Usually you do not need to override the *Error()* action method. But occasionally you might want to override the *Index()* method. An example can be, that you want anyone who access the app go to the dashboard directly, if  authorized, else show the login screen.So in that case you might want to override the *Index()* method and do the redirect to the *Dashboard/Index* from the home controller's index.
 
 ### ABaseAuthorizedController
 
 This abstract base class ensures that any controller that extends it is only available to **Authorized** user (store). This controller itself inherits from *ABaseController*.
 
-> Note that authorized doesn't necessarily refer to a valid paying subscribed user.
+> Note that authorized doesn't necessarily refer to a valid paid/subscribed user.
 
 ### ABaseSubscriberController
 
-This abstract base controller ensures that no one can access a controller (that inherits from it) unless it is a paid valid user (store). If you create a custom controller that should be accessed only by paid and valid user (stores) then inherit from this class.
-
-
+This abstract base controller ensures that no one can access a controller (that inherits from it) unless it is a paid valid user (store). If you create a custom controller that should be accessed only by paid and valid users (stores) then inherit from this class and you are done.
 
 ### ABaseAccountController
 
@@ -106,15 +102,13 @@ This is called when a user is logged off. So if you want to do something when us
 public virtual async Task LogInHappened(AppUser user) 
 ```
 
-This is one called when a user (store) logs into the app. So override it if you need to do something upon user(store) login.
+This is one called when a user (store) logs into the app. So override it if you need to do something right after user(store) login.
 
 ```csharp
 public virtual async Task LoginErrorHappened(LoginViewModel data)
 ```
 
-This one gets on in case of error during log in process. So override it if you need to know the details or take some actions in such scenarios. 
-
-
+This one gets called in case of error during log in process. So override it if you need to know the details or take some actions in such scenarios. 
 
 ### ABaseAppDashBoardController
 
