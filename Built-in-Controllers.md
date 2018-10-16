@@ -114,6 +114,8 @@ This abstract base class ensures that any controller that extends it is only ava
 
 This abstract base controller ensures that no one can access a controller (that inherits from it) unless it is a paid valid user (store). If you create a custom controller that should be accessed only by paid and valid users (stores) then inherit from this class and you are done.
 
+> Probably this is the controller base class that you will be mostly dealing with when using the Exico Shopify Framework.
+
 ### ABaseAccountController
 
 Two most important things it does are **Logs in** and **Logs off** a user (store). Beside these two functionalities it has couple of  non action virtual methods that you might want to override depending on your need. They are
