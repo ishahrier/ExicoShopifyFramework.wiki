@@ -11,6 +11,7 @@ Lets look at these two types of controllers in depth in this guide. It will help
 
 - [ABaseController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasecontroller)  ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseController.cs))
 - [ABaseAppUninstallController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abaseappuninstalledcontroller) ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAppUninstallController.cs ))
+- [ABaseShopifyController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abaseshopifycontroller) ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseShopifyController.cs))
 - [ABaseHomeController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasehomecontroller) ([source]( https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseHomeController.cs))
 - [ABaseAuthorizedController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abaseauthorizedcontroller) ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAuthorizedController.cs))
 - [ABaseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasesubscribercontroller) ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseSubscriberController.cs)  )
@@ -58,9 +59,11 @@ Override this above method instead of overriding  *OnActionExecuted()*.
 
 This abstract base controller directly inherits from the ABaseController. It has couple of interesting methods.
 First one is 
+
 ```csharp
 public virtual async Task<IActionResult> AppUninstalled(string userId)
 ```
+
 This method is called by Shopify when a user (store) uninstall your app. This method takes care of removing user (store)
 from the database. It doesn't delete any other user data unless and until those data in separate tables are linked with the user table with user id foreign keys.
 
@@ -70,9 +73,11 @@ try catch extensively, handles error/exception gracefully  and make sure a 200 (
 However during the un-installation process it call few virtual methods to give you a chance of doing additional tasks during the removal of the user (store) account by overriding them.
 
 These are
+
 ```csharp
 public virtual async Task UnInstallCompleted(AppUser user)
 ```
+
 ```csharp
 public virtual async Task UserIsDeleted(AppUser user) 
 ```
@@ -80,9 +85,85 @@ public virtual async Task UserIsDeleted(AppUser user)
 ```csharp
 public virtual async Task CouldNotDeleteUser(AppUser user, Exception ex) 
 ```
+
 ```csharp
 public virtual async Task<bool> SendUninstallEmail(AppUser user)
 ```
+
+### ABaseShopifyController
+
+This is one of the most important and complex controller. It inherits directly from the ABaseController. This controller takes care of the following important things
+
+- Handles the hand shaking with Shopify , that is when a user/store tries to access your app this controller kicks in and checks if that user is a valid paid user or not and then redirects to either dashboard or to any other pages depending on the status of the accessing user/store. For example if the user didn't complete the installation then this controller takes the user/store to that particular step of installation.
+- Presents the user with a list of subscription plan(s) to choose from and handles the plan selection.
+- Also handles subscription plan changing.
+- Handles the recurring charge, saves access token etc billing related tasks.
+- Handles canceled/denied payment and appropriate redirections.
+- Sends out email after successful installation
+- Processes all web hooks defined in the appsettings (See [Settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#1-appsettingsjson-files) for details)
+- Manages permissions listed in the appsettings (See [Settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#1-appsettingsjson-files) for details)
+
+> Like all other classes/controllers this class is also comprehensively documented. Please go to the source code of this controller, you should not have too much trouble to understand it (Although you do not need to understand everything to use the framework. But it your choice) 
+
+Now there are couple of methods that I would like to highlight. You might want to override them in some situations
+
+```csharp
+[Authorize, NonAction]
+public virtual async Task DoPostInstallationTasks(AppUser user) { }
+```
+
+The default implementation is empty. But this is a very handy method that you might want to override if you need to do some stuffs right after the user successfully installed your app.
+
+------
+
+```csharp
+[Authorize, NonAction]
+public virtual IActionResult RedirectAfterNewUserCancelledPayment(AppUser user)
+```
+
+This above method by default redirects a new user/store (first time installer) to the store admin panel if the store owner (user) cancels the payment during the installation. Override this if you need to redirects the user to somewhere else.
+
+------
+
+```csharp
+[Authorize, NonAction]
+public virtual IActionResult RedirectAfterPlanChangePaymentDeclined()
+```
+
+This methods does exactly what the name suggest. By default it finds out the name of your dashboard from settings (see the *DASHBOARD_CONTROLLER* setting [here](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#2-database-settings) ) and redirects to the dashboard *index* action. Also it shows a message to inform the user about what happened.
+
+------
+
+```csharp
+[Authorize, NonAction]
+public virtual async Task UserChangedPlan(AppUser user, int newPlanId)
+```
+
+This is called after a successful subscription plan change by the user (store). By default the system sends out email to the email subscribers (see the *SHOPIFY_EVENT_EMAIL_SUBSCRIBERS* setting [here](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#2-database-settings) ) about this event. You can do whatever you want by overriding it.
+
+------
+
+```csharp
+[Authorize, NonAction]
+public virtual IActionResult RedirectAfterSuccessfulUpgrade(string upgradedPlanName)
+```
+
+By default it finds out the name of your dashboard from settings (see the *DASHBOARD_CONTROLLER* setting [here](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#2-database-settings) ) and redirects to the app dashboard *index* action upon successful subscription plan upgrade. Also it shows a message to inform the user about what happened.
+
+------
+
+```csharp
+[Authorize, NonAction]
+public virtual IActionResult RedirectAfterSuccessfullLogin()
+```
+
+By default it finds out the name of your dashboard from settings (see the *DASHBOARD_CONTROLLER* setting [here](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#2-database-settings) ) and redirects to the app dashboard *index* action upon successful log in.Override it if you need to redirect a logged in user somewhere else.
+
+> Notice that this login is not happening through the login panel by manually entering user name and password rather this is auto and implicit login by the system when the store owner clicks on your app from their Shopify admin panel. 
+
+------
+
+
 
 ### ABaseHomeController
 
