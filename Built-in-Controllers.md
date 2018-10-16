@@ -1,5 +1,3 @@
-(Wiki work in progress....)
-
 There are **two** types of controllers in *Exico Shopify Framework*. 
 
 - Abstract **base controllers**. 
