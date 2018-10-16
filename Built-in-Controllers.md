@@ -31,7 +31,7 @@ protected virtual void AddOverrideViewsData() {}
 
 If you need to add new or overwrite any default items of the **ViewBag**  (or **ViewData**) then override this method and do it there.
 
----
+------
 
 ```csharp
 public virtual void MyOnResultExecuted(ResultExecutedContext contex) { }
@@ -39,7 +39,7 @@ public virtual void MyOnResultExecuted(ResultExecutedContext contex) { }
 
 If you need to override the good old *OnResultExecuted()* then instead of overriding that do it here.
 
----
+------
 
 ```csharp
 public virtual void MyOnResultExecuting(ResultExecutingContext contex) { }
@@ -47,7 +47,7 @@ public virtual void MyOnResultExecuting(ResultExecutingContext contex) { }
 
 Override this method if you need to override *OnResultExecuting()* .
 
----
+------
 
 ```csharp
 public virtual void MyOnActionExecuting(ActionExecutingContext context) { }
@@ -55,7 +55,7 @@ public virtual void MyOnActionExecuting(ActionExecutingContext context) { }
 
 Override the above method instead of overriding *OnActionExecuting()*.
 
----
+------
 
 ```csharp
 public virtual void MyOnActionExecuted(ActionExecutedContext context) { }
@@ -63,15 +63,17 @@ public virtual void MyOnActionExecuted(ActionExecutedContext context) { }
 
 Override this above method instead of overriding  *OnActionExecuted()*.
 
----
+------
 
 ### ABaseAppUninstalledController
 
 This abstract base controller directly inherits from the ABaseController. It has couple of interesting methods.
 First one is 
+
 ```csharp
 public virtual async Task<IActionResult> AppUninstalled(string userId)
 ```
+
 This method is called by Shopify when a user (store) uninstall your app. This method takes care of removing user (store)
 from the database. It doesn't delete any other user data unless and until those data in separate tables are linked with the user table with user id foreign keys.
 
@@ -81,27 +83,30 @@ try catch extensively, handles error/exception gracefully  and make sure a 200 (
 However during the un-installation process it call few virtual methods to give you a chance of doing additional tasks during the removal of the user (store) account by overriding them.
 
 These are
+
 ```csharp
 public virtual async Task UnInstallCompleted(AppUser user)
 ```
----
+
+------
 
 ```csharp
 public virtual async Task UserIsDeleted(AppUser user) 
 ```
 
----
+------
 
 ```csharp
 public virtual async Task CouldNotDeleteUser(AppUser user, Exception ex) 
 ```
----
+
+------
 
 ```csharp
 public virtual async Task<bool> SendUninstallEmail(AppUser user)
 ```
 
----
+------
 
 ### ABaseShopifyController
 
@@ -127,7 +132,7 @@ public virtual async Task DoPostInstallationTasks(AppUser user) { }
 
 The default implementation is empty. But this is a very handy method that you might want to override if you need to do some stuffs right after the user successfully installed your app.
 
----
+------
 
 ```csharp
 [Authorize, NonAction]
@@ -136,7 +141,7 @@ public virtual IActionResult RedirectAfterNewUserCancelledPayment(AppUser user)
 
 This above method by default redirects a new user/store (first time installer) to the store admin panel if the store owner (user) cancels the payment during the installation. Override this if you need to redirects the user to somewhere else.
 
----
+------
 
 ```csharp
 [Authorize, NonAction]
@@ -145,7 +150,7 @@ public virtual IActionResult RedirectAfterPlanChangePaymentDeclined()
 
 This methods does exactly what the name suggest. By default it finds out the name of your dashboard from settings (see the *DASHBOARD_CONTROLLER* setting [here](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#2-database-settings) ) and redirects to the dashboard *index* action. Also it shows a message to inform the user about what happened.
 
----
+------
 
 ```csharp
 [Authorize, NonAction]
@@ -154,7 +159,7 @@ public virtual async Task UserChangedPlan(AppUser user, int newPlanId)
 
 This is called after a successful subscription plan change by the user (store). By default the system sends out email to the email subscribers (see the *SHOPIFY_EVENT_EMAIL_SUBSCRIBERS* setting [here](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#2-database-settings) ) about this event. You can do whatever you want by overriding it.
 
----
+------
 
 ```csharp
 [Authorize, NonAction]
@@ -163,7 +168,7 @@ public virtual IActionResult RedirectAfterSuccessfulUpgrade(string upgradedPlanN
 
 By default it finds out the name of your dashboard from settings (see the *DASHBOARD_CONTROLLER* setting [here](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#2-database-settings) ) and redirects to the app dashboard *index* action upon successful subscription plan upgrade. Also it shows a message to inform the user about what happened.
 
----
+------
 
 ```csharp
 [Authorize, NonAction]
@@ -174,7 +179,9 @@ By default it finds out the name of your dashboard from settings (see the *DASHB
 
 > Notice that this login is not happening through the login panel by manually entering user name and password rather this is auto and implicit login by the system when the store owner clicks on your app from their Shopify admin panel. 
 
----
+------
+
+Now there are some more methods in that *ABaseShopifyController* that might be interesting to you and you might want to override those as well. But for that I would suggest to go over the source code.
 
 
 
@@ -190,7 +197,7 @@ public virtual async Task<ActionResult> Index()
 
 This above method generates the home page. 
 
----
+------
 
 ```csharp
 public virtual async Task<IActionResult> Error()
@@ -198,7 +205,7 @@ public virtual async Task<IActionResult> Error()
 
 This method generates the [ErrorViewModel](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Domain/ViewModels/ErrorViewModel.cs) and renders the error view (*XError.cshtml*) if theres an error within the system during runtime.
 
----
+------
 
 You can always override any of these above two action methods if needed. Usually you do not need to override the *Error()* action method. But occasionally you might want to override the *Index()* method. An example can be, that you want anyone who access the app go to the dashboard directly, if  authorized, else show the login screen.So in that case you might want to override the *Index()* method and do the redirect to the *Dashboard/Index* from the home controller's index.
 
@@ -224,7 +231,7 @@ public virtual async Task LogOffHappened(AppUser user)
 
 This is called when a user is logged off. So if you want to do something when user logs off then override this method and do it there.
 
----
+------
 
 ```csharp
 public virtual async Task LogInHappened(AppUser user) 
@@ -232,7 +239,7 @@ public virtual async Task LogInHappened(AppUser user)
 
 This is one called when a user (store) logs into the app. So override it if you need to do something right after user(store) login.
 
----
+------
 
 ```csharp
 public virtual async Task LoginErrorHappened(LoginViewModel data)
@@ -240,7 +247,7 @@ public virtual async Task LoginErrorHappened(LoginViewModel data)
 
 This one gets called in case of error during log in process. So override it if you need to know the details or take some actions in such scenarios. 
 
----
+------
 
 > Note that **LogInHappened** and **LoginErrorHappened**  are called only when the user is logging using the login box. That is when the user is manually entering the user name and password. And not when user is logging in implicitly (automatically) by clicking on the app name from the store admin.
 
@@ -252,7 +259,7 @@ This base abstract controller inherits from [ABaseSubscriberController](https://
 public virtual async Task<IActionResult> Index()
 ```
 
----
+------
 
 ```csharp
 public virtual async Task<IActionResult> Support()
@@ -276,7 +283,7 @@ public virtual async Task<IActionResult> ConsiderUpgradingPlan()
 
 This is called and a default view is rendered in cases where system detects that the current plan is not enough for the for a particular request. You can always redirect to this method from anywhere if you would like to tell user (store) that he/she should consider upgrading the app subscription plan. 
 
----
+------
 
 ```csharp
 public virtual async Task<IActionResult> PlanDoesNotAllow()
@@ -284,7 +291,7 @@ public virtual async Task<IActionResult> PlanDoesNotAllow()
 
 This is kind of like the previous one. But sometimes you just do not suggest the user to upgrade the plan, but want to be a bit straight forward and tell him request got cancelled 9to do something) because your plan doesn't support it.
 
----
+------
 
 ### ABaseMyProfileController
 
@@ -298,7 +305,7 @@ This *Index()* method generates the the profile data (store name, billing info e
 
 <kbd>![](https://github.com/ishahrier/images/blob/master/profile.png)</kbd>
 
----
+------
 
 ```csharp
 public virtual async Task<ActionResult> ChangePlan(bool proceed = false)
