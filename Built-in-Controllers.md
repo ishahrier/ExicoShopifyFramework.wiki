@@ -31,11 +31,15 @@ protected virtual void AddOverrideViewsData() {}
 
 If you need to add new or overwrite any default items of the **ViewBag**  (or **ViewData**) then override this method and do it there.
 
+---
+
 ```csharp
 public virtual void MyOnResultExecuted(ResultExecutedContext contex) { }
 ```
 
 If you need to override the good old *OnResultExecuted()* then instead of overriding that do it here.
+
+---
 
 ```csharp
 public virtual void MyOnResultExecuting(ResultExecutingContext contex) { }
@@ -43,17 +47,23 @@ public virtual void MyOnResultExecuting(ResultExecutingContext contex) { }
 
 Override this method if you need to override *OnResultExecuting()* .
 
+---
+
 ```csharp
 public virtual void MyOnActionExecuting(ActionExecutingContext context) { }
 ```
 
 Override the above method instead of overriding *OnActionExecuting()*.
 
+---
+
 ```csharp
 public virtual void MyOnActionExecuted(ActionExecutedContext context) { }
 ```
 
 Override this above method instead of overriding  *OnActionExecuted()*.
+
+---
 
 ### ABaseAppUninstalledController
 
@@ -74,16 +84,24 @@ These are
 ```csharp
 public virtual async Task UnInstallCompleted(AppUser user)
 ```
+---
+
 ```csharp
 public virtual async Task UserIsDeleted(AppUser user) 
 ```
 
+---
+
 ```csharp
 public virtual async Task CouldNotDeleteUser(AppUser user, Exception ex) 
 ```
+---
+
 ```csharp
 public virtual async Task<bool> SendUninstallEmail(AppUser user)
 ```
+
+---
 
 ### ABaseShopifyController
 
