@@ -311,11 +311,13 @@ Now during this installation in the background the framework has already produce
 
 ---
 
-So, in summary, you get all of these pages,functionalities  and many more right out of the box when you use **Exico Shopify Framework**. This framework is extremely **customizable** and **extendable** , almost anything can be replaced by your custom implementation. Please browse other wiki pages and learn more!
+## Whats Next ?
+So far we have seen an example Shopify App project that is using *Exico Shopify Framework*.**But it doesn't do anything.That's because we haven't written anything yet**. At this point the possibilities are endless. You can create any kind of app using this base project. If you do not need to override any default functionalities/views then the next step would be to create a controller that extends the [ABaseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasesubscribercontroller) and start writing your app specific code!!
 
-## Conclusion
-So far we have seen an example Shopify App project that is using **Exico Shopify Framework**.But it doesn't do anything.That's because we haven't written anything yet. At this point the possibilities are endless. You can create any kind of app using this base project.
+## Conclusion 
 
-The framework gives you [built in controllers](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers) , attributes,[subscription based access control](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Plans,-App-Features-&-Subscriptions-Management), view helpers,email helper, logging helper, API helpers and many other handy tools that you can leverage so that spend your time concentrating on the app specific code rather than thinking and wasting time on generic and routine stuffs.
+So, in summary, you get all of these pages,functionalities  and many more features right out of the box when you use **Exico Shopify Framework**. This framework is extremely **customizable** and **extensible** , almost anything can be replaced  with a few lines of codes by your custom implementation. 
 
-I will create another wiki creating a sample shopify app project very soon. Until then happy coding!!
+You also get [built in controllers](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers) , attributes,[subscription based access control](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Plans,-App-Features-&-Subscriptions-Management), view helpers,email helper, logging helper, API helpers and many other handy tools that you can leverage so that spend your time concentrating on the app specific code rather than thinking and wasting time on generic and routine stuffs.
+
+Please browse other *wiki* pages and learn more!
