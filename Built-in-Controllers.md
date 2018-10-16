@@ -17,7 +17,7 @@ Lets look at these two types of controllers in depth in this guide. It will help
 - [ABaseAccountController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abaseaccountcontroller) ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAccountController.cs) )
 - [ABaseAppDashBoardController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abaseappdashboardcontroller) ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAppDashboardController.cs))
 - [ABaseMandatoryWebHooksController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasemandatorywebhookscontroller) ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseMandatoryWebHooksController.cs))
-- [ABaseMandatoryWebHooksController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abaseadmincontroller) ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAdminController.cs))
+- [ABaseAdminController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abaseadmincontroller) ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAdminController.cs))
 
 ### ABaseController
 
