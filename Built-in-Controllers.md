@@ -238,7 +238,7 @@ This abstract base class ensures that any controller that extends it is only ava
 
 ### ABaseSubscriberController
 
-This abstract base controller ensures that no one can access a controller (that inherits from it) unless it is a paid valid user (store). If you create a custom controller that should be accessed only by paid and valid users (stores) then inherit from this class and you are done.
+This abstract base controller extends the *[ABaseAuthorizedController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abaseauthorizedcontroller)* ensures that no one can access a controller (that inherits from it) unless it is a paid valid user (store). If you create a custom controller that should be accessed only by paid and valid users (stores) then inherit from this class and you are done.
 
 > Probably this is the controller base class that you will be mostly dealing with when using the Exico Shopify Framework.
 
@@ -316,7 +316,7 @@ This is kind of like the previous one. But sometimes you just do not suggest the
 
 ### ABaseMyProfileController
 
-This controller extends *ABAseSubscriberController* that means no one can access this controller except paid valid subscribed (to a valid billing plan) users (stores). It has two interesting action methods
+This controller extends *[ABAseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasesubscribercontroller)* that means no one can access this controller except paid valid subscribed (to a valid billing plan) users (stores). It has two interesting action methods
 
 ```csharp
 public virtual async Task<ActionResult> Index()	
