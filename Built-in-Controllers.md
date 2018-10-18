@@ -274,7 +274,7 @@ This one gets called in case of error during log in process. So override it if y
 
 ### ABaseAppDashBoardController
 
-This base abstract controller inherits from [ABaseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseSubscriberController.cs).This base controller has methods for rendering  support page, sending support emails and showing the index page where user will land right after logging in to the app. The related action methods are 
+This base abstract controller inherits from [ABaseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasesubscribercontroller).This base controller has methods for rendering  support page, sending support emails and showing the index page where user will land right after logging in to the app. The related action methods are 
 
 ```csharp
 public virtual async Task<IActionResult> Index()
