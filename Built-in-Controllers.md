@@ -67,7 +67,7 @@ Override this above method instead of overriding  *OnActionExecuted()*.
 
 ### ABaseAppUninstalledController
 
-This abstract base controller directly inherits from the ABaseController. It has couple of interesting methods.
+This abstract base controller directly inherits from the *[ABaseController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasecontroller)*. It has couple of interesting methods.
 First one is 
 
 ```csharp
@@ -120,7 +120,7 @@ Note that it is called before the  **UnInstallCompleted(AppUser user)**
 
 ### ABaseShopifyController
 
-This is one of the most important and complex controller. It inherits directly from the ABaseController. This controller takes care of the following important things
+This is one of the most important and complex controller. It inherits directly from the *[ABaseController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasecontroller)*. This controller takes care of the following important things
 
 - Handles the hand shaking with Shopify , that is when a user/store tries to access your app this controller kicks in and checks if that user is a valid paid user or not and then redirects to either dashboard or to any other pages depending on the status of the accessing user/store. For example if the user didn't complete the installation then this controller takes the user/store to that particular step of installation.
 - Presents the user with a list of subscription plan(s) to choose from and handles the plan selection.
@@ -202,7 +202,7 @@ Default implementation Sends out two kinds of emails; one to admin and the secon
 
 ------
 
-Now there are some more methods in that *ABaseShopifyController* that might be interesting to you and you might want to override those as well. But for that I would suggest to go over the source code.
+Now there are some more methods in that *[ABaseShopifyController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abaseshopifycontroller)* that might be interesting to you and you might want to override those as well. But for that I would suggest to go over the source code.
 
 
 
@@ -210,7 +210,7 @@ Now there are some more methods in that *ABaseShopifyController* that might be i
 
 This controller is used to provide a landing page mainly for unpaid and not yet logged in users (stores). You do not need to be authenticated to view the landing page (*home/index*). 
 
-*ABaseHomeController* extends the *ABaseController* and provides two interesting methods
+This controller extends the [*ABaseController*](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasecontroller) and provides two interesting methods
 
 ```csharp
 public virtual async Task<ActionResult> Index()
@@ -232,7 +232,7 @@ You can always override any of these above two action methods if needed. Usually
 
 ### ABaseAuthorizedController
 
-This abstract base class ensures that any controller that extends it is only available to **Authorized** user (store). This controller itself inherits from *ABaseController*.
+This abstract base class ensures that any controller that extends it is only available to **Authorized** user (store). This controller itself inherits from [*ABaseController*](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasecontroller).
 
 > Note that authorized doesn't necessarily refer to a valid paid/subscribed user.
 
@@ -344,7 +344,7 @@ public virtual async Task<ActionResult> ChangePlan(bool proceed = false)
 
 ### ABaseAdminController
 
-This controller extends the *ABaseAuthorizedController*. So only authorized users can access this controller plus on top of it this controller enforces that the user who is authorized must be an ADMIN type user as well.
+This controller extends the [*ABaseAuthorizedController*](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abaseauthorizedcontroller). So only authorized users can access this controller plus on top of it this controller enforces that the user who is authorized must be an ADMIN type user as well.
 
 This controller should only be used if you are building an administration page or something that a regular store user should not be able to to do but an admin user.
 
@@ -378,7 +378,7 @@ In this guide we will discuss these controllers and their internal methods that 
 
 ### AccountController
 
-Account controller extends the **ABaseAccountController** controller.  It just inherits everything from the base class.
+Account controller extends the *ABaseAccountController* controller.  It just inherits everything from the base class.
 
 > Now the default name is *AccountController* because if of the [ACCOUNT_CONTOLLER ](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#2-database-settings) in the database setting.
 
