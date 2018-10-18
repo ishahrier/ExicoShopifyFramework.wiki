@@ -344,9 +344,19 @@ public virtual async Task<ActionResult> ChangePlan(bool proceed = false)
 
 ### ABaseAdminController
 
-(TO DO)
+This controller extends the *ABaseAuthorizedController*. So only authorized users can access this controller plus on top of it this controller enforces that the user who is authorized must be an ADMIN type user as well.
 
+This controller should only be used if you are building an administration page or something that a regular store user should not be able to to do but an admin user.
 
+This controller use these two following attributes
+
+```csharp
+[Authorize(Roles = UserInContextHelper.ADMIN_ROLE)]
+[ServiceFilter(typeof(IPAddressVerification),Order = IPAddressVerification.DEFAULT_ORDER)]
+```
+First one makes sure the user role is admin.
+
+Second one makes sure that the accessing users IP address is listed as privileged IP address in the [database settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#2-database-settings).
 
 ## Default Controllers
 
