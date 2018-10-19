@@ -37,7 +37,7 @@ If you need to add new or overwrite any default items of the **ViewBag**  (or **
 public virtual void MyOnResultExecuted(ResultExecutedContext contex) { }
 ```
 
-If you need to override the good old *OnResultExecuted()* then instead of overriding that do it here.
+If you need to override the good old *OnResultExecuted()* then instead of overriding that override this.
 
 ------
 
@@ -45,7 +45,7 @@ If you need to override the good old *OnResultExecuted()* then instead of overri
 public virtual void MyOnResultExecuting(ResultExecutingContext contex) { }
 ```
 
-Override this method if you need to override *OnResultExecuting()* .
+Override this method if you need to override *OnResultExecuting()*.
 
 ------
 
@@ -54,6 +54,7 @@ public virtual void MyOnActionExecuting(ActionExecutingContext context) { }
 ```
 
 Override the above method instead of overriding *OnActionExecuting()*.
+
 
 ------
 
