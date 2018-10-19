@@ -358,7 +358,7 @@ First one makes sure the user role is admin.
 
 Second one makes sure that the accessing users IP address is listed as privileged IP address in the [database settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#2-database-settings).
 
-## Default Controllers
+## 2. Default Controllers
 
 When you create a project using the the [ExicoShopifyApp](https://www.nuget.org/packages/ExicoShopifyApp/) template you get the following default controllers already created for you in the project's **controllers** folder.
 
