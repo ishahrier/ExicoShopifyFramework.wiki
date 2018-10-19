@@ -5,7 +5,7 @@ There are **two** types of controllers in *Exico Shopify Framework*.
 
 Lets look at these two types of controllers in depth in this guide. It will help you understand the purpose of those controllers and give you an insight on when to use them and how to extend them if needed.
 
-## Base Controllers
+## 1.Base Controllers
 
 - [ABaseController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasecontroller)  ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseController.cs))
 - [ABaseAppUninstallController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abaseappuninstalledcontroller) ([source](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseAppUninstallController.cs ))
