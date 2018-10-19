@@ -376,9 +376,9 @@ When you create a project using the the [ExicoShopifyApp](https://www.nuget.org/
 - ShopifyController
 - UninstallController
 
-These controllers already extends the Base Controllers. So that you do not have to remember and extend them when you first create a *Shopify* store app project using the *Exico Shopify Framework*.
+These controllers already extends the [Base Controller](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#1-base-controllers). So that you do not have to remember and extend them when you first create a *Shopify* store app project using the *Exico Shopify Framework*.
 
-If you know the internals of the base controllers then you already know these above controller's purpose and what methods to override in what situations.
+If you know the internals of the [Base Controller](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#1-base-controllers) then you already know these above controller's purpose and what methods to override in what situations.
 
 
 
