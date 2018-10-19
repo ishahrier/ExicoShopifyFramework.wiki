@@ -372,20 +372,19 @@ When you create a project using the the [ExicoShopifyApp](https://www.nuget.org/
 
 
 
-In this guide we will discuss these controllers and their internal methods that you can override depending on your situations. Also we will discuss that you want to create your own controller then which controller you extend and when.
+These controllers already extends the Base Controllers. So that you do not have to remember and extend them when you start creating a *Shopify* store app using the *Exico Shopify Framework*.
+
+If you know the internals of the base controllers then you already know these above controller's purpose and what methods to override in what situations.
 
 
 
-### AccountController
-
-Account controller extends the *ABaseAccountController* controller.  It just inherits everything from the base class.
-
-> Now the default name is *AccountController* because if of the [ACCOUNT_CONTOLLER ](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#2-database-settings) in the database setting.
+> Note that the name of these default controllers are not random. These are dictated in the [database settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings). For example the name of the **ShopifyController**  coming from the database setting called **SHOPIFY_CONTROLLER**. Same goes for the **AccountContrller** is here because of the default value of the database setting called **ACCOUNT_CONTROLLER**. If you look at the [database settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings) you will find more settings like the ones that I mentioned.
+>
+> It is recommended that you do not change these settings values until unless there is a strong reason.
 
 
 
-### DashboardController
 
-This controller inherits from from **ABaseAppDashBoardController**. If you need to know more please visit the source code. 
 
-> The name of the controller comes from the [DASHBOARD_CONTOLLER ](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#2-database-settings) in the database setting.
+
+
