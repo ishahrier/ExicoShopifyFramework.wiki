@@ -55,7 +55,6 @@ public virtual void MyOnActionExecuting(ActionExecutingContext context) { }
 
 Override the above method instead of overriding *OnActionExecuting()*.
 
-
 ------
 
 ```csharp
@@ -75,15 +74,12 @@ First one is
 public virtual async Task<IActionResult> AppUninstalled(string userId)
 ```
 
-This method is called by Shopify when a user (store) uninstall your app. This method takes care of removing user (store)
+This method is called by Shopify when a user (store) uninstalls your app. This method takes care of removing user (store)
 from the database. It doesn't delete any other user data unless and until those data in separate tables are linked with the user table with user id foreign keys.
 
-One important thing to remember is, shopify expects a 200 (OK) from our app's side no matter what. That's why this method 
-try catch extensively, handles error/exception gracefully  and make sure a 200 (OK) is being returned to the Shopify server/caller.
+One important thing to remember is, shopify expects a 200 (OK) from our app's side no matter what. That's why this method uses try catch extensively and handles error/exception gracefully  and makes sure that a 200 (OK) is being returned to the Shopify server/caller NO MATTER WHAT.
 
-However during the un-installation process it call few virtual methods to give you a chance of doing additional tasks during the removal of the user (store) account by overriding them.
-
-These are
+However during the un-installation process it calls few virtual methods to give you a chance for doing additional tasks during the removal of the user (store) account. These methods are:
 
 ```csharp
 public virtual async Task UnInstallCompleted(AppUser user)
@@ -97,7 +93,7 @@ This is the very last method that is called at the end of the uninstall process.
 public virtual async Task UserIsDeleted(AppUser user) 
 ```
 
-During the uninstallation process the user account is deleted and then this method is called. Override this method if you need to do some post user deletion work.
+During the uninstallation process at some point when the user account is deleted and then this method is called immediately after the deletion. Override this method if you need to do some post user deletion work.
 
 ------
 
@@ -113,9 +109,7 @@ During the uninstallation process the user account is deleted. But if there is a
 public virtual async Task<bool> SendUninstallEmail(AppUser user)
 ```
 
-At the end of uninstallation process when everything is done then this method is called.
-
-Note that it is called before the  **UnInstallCompleted(AppUser user)**
+At the end of uninstallation process when everything is done then this method is called. Note that it is called before the  **UnInstallCompleted(AppUser user)**
 
 ------
 
@@ -123,18 +117,28 @@ Note that it is called before the  **UnInstallCompleted(AppUser user)**
 
 This is one of the most important and complex controller. It inherits directly from the *[ABaseController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasecontroller)*. This controller takes care of the following important things
 
-- Handles the hand shaking with Shopify , that is when a user/store tries to access your app this controller kicks in and checks if that user is a valid paid user or not and then redirects to either dashboard or to any other pages depending on the status of the accessing user/store. For example if the user didn't complete the installation then this controller takes the user/store to that particular step of installation.
+- Handles the hand shaking with Shopify;  that is when a user/store tries to access your app this controller kicks in and checks if that user is a valid paid user or not and then redirects to either dashboard or to any other pages depending on the status of the accessing user/store. For example if the user didn't complete the installation then this controller takes the user/store to that particular step of installation.
+
 - Presents the user with a list of subscription plan(s) to choose from and handles the plan selection.
+
 - Also handles subscription plan changing.
+
 - Handles the recurring charge, saves access token etc billing related tasks.
-- Handles canceled/denied payment and appropriate redirections.
+
+- Handles canceled/denied payment and does appropriate redirections.
+
 - Sends out email after successful installation
+
 - Processes all web hooks defined in the appsettings (See [Settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#1-appsettingsjson-files) for details)
+
 - Manages permissions listed in the appsettings (See [Settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#1-appsettingsjson-files) for details)
 
-> Like all other classes/controllers this class is also comprehensively documented. Please go to the source code of this controller, you should not have too much trouble to understand it (Although you do not need to understand everything to use the framework. But it your choice) 
 
-Now there are couple of methods that I would like to highlight. You might want to override them in some situations
+> Like all other classes/controllers this class is also comprehensively documented. Please go to the [source code](https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Controllers/BaseControllers/ABaseShopifyController.cs) of this controller, you should not have too much trouble to understand it (Although you do not need to understand everything to use the framework. But it your choice) 
+
+
+
+Now there are couple of methods in this controller that I would like to highlight. You might want to override them in some situations
 
 ```csharp
 [Authorize, NonAction]
@@ -188,7 +192,7 @@ public virtual IActionResult RedirectAfterSuccessfullLogin()
 
 By default it finds out the name of your dashboard from settings (see the *DASHBOARD_CONTROLLER* setting [here](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#2-database-settings) ) and redirects to the app dashboard *index* action upon successful log in.Override it if you need to redirect a logged in user somewhere else.
 
-> Notice that this login is not happening through the login panel by manually entering user name and password rather this is auto and implicit login by the system when the store owner clicks on your app from their Shopify admin panel. 
+> Notice that this login is **not** happening through the login panel by manually entering user name and password rather this is automatic and implicit login handled by the system. It happens when the store owner clicks on your app from their Shopify store admin panel. 
 
 ------
 
@@ -199,17 +203,15 @@ public virtual async Task SendEmailsOnSuccessfullInstallation(AppUser user)
 
 Default implementation Sends out two kinds of emails; one to admin and the second one is the welcome email to the the user (store owner) who installed the app. Override this if you need to have control over sending emails.
 
-> Welcome message content is configurable in the database setting. setting name is WELCOME_EMAIL_TEMPLATE. Know more about the database settings [here](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#2-database-settings).
+> Welcome message content is configurable in the database settings. setting name is **WELCOME_EMAIL_TEMPLATE**. Know more about the database settings [here](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#2-database-settings).
 
 ------
 
 Now there are some more methods in that *[ABaseShopifyController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abaseshopifycontroller)* that might be interesting to you and you might want to override those as well. But for that I would suggest to go over the source code.
 
-
-
 ### ABaseHomeController
 
-This controller is used to provide a landing page mainly for unpaid and not yet logged in users (stores). You do not need to be authenticated to view the landing page (*home/index*). 
+This controller is used to provide a landing page mainly for unpaid and not yet logged in users (stores). You do not need to be authenticated to view the landing page (*home/index*).
 
 This controller extends the [*ABaseController*](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasecontroller) and provides two interesting methods
 
@@ -229,23 +231,25 @@ This method generates the [ErrorViewModel](https://github.com/ishahrier/ExicoSho
 
 ------
 
-You can always override any of these above two action methods if needed. Usually you do not need to override the *Error()* action method. But occasionally you might want to override the *Index()* method. An example can be, that you want anyone who access the app go to the dashboard directly, if  authorized, else show the login screen.So in that case you might want to override the *Index()* method and do the redirect to the *Dashboard/Index* from the home controller's index.
+> You can always override any of these above two action methods if needed. Usually you do not need to override the *Error()* action method. But occasionally you might want to override the *Index()* method. An example can be, that you want anyone who access the app go to the dashboard directly, if  authorized, else show the login screen.So in that case you might want to override the *Index()* method and do the redirect to the *Dashboard/Index* from the home controller's index.
 
 ### ABaseAuthorizedController
 
 This abstract base class ensures that any controller that extends it is only available to **Authorized** user (store). This controller itself inherits from [*ABaseController*](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasecontroller).
 
-> Note that authorized doesn't necessarily refer to a valid paid/subscribed user.
+> Note that authorized doesn't necessarily refer to a valid paid/subscribed user. For example a user who is half way through the installation process is AUTHORIZED but not a (yet) SUBSCRIBED user. Because that user may  (at the end of the installation) simply deny the billing/charge and move on.
+>
+> SIDE NOTE: In that case we will have an entry in the database of a user who didn't complete the installation. If the same user/store tries to install the app next time then the system won't recreate the user account again , rather it will use the same account and even resume the installation where it was left.
 
 ### ABaseSubscriberController
 
-This abstract base controller extends the *[ABaseAuthorizedController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abaseauthorizedcontroller)* ensures that no one can access a controller (that inherits from it) unless it is a paid valid user (store). If you create a custom controller that should be accessed only by paid and valid users (stores) then inherit from this class and you are done.
+This abstract base controller extends the *[ABaseAuthorizedController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abaseauthorizedcontroller)*. Extending *ABaseSubscriberController ** ensures that no one can access your controller unless it is a subscribed user. That is if you need to create a custom controller that should be accessed only by valid paid  users (stores) then inherit from this class and you are done.
 
 > Probably this is the controller base class that you will be mostly dealing with when using the Exico Shopify Framework.
 
 ### ABaseAccountController
 
-Two most important things it does are **Logs in** and **Logs off** a user (store). Beside these two functionalities it has couple of  non action virtual methods that you might want to override depending on your need. They are
+This controller extends from *[ABaseAuthorizedController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abaseauthorizedcontroller)*. Two most important things that it does are **Logs in** and **Logs off** a user (store). Beside these two functionalities it has couple of  non action virtual methods that you might want to override depending on your need. They are
 
 ```csharp
 public virtual async Task LogOffHappened(AppUser user) 
@@ -271,7 +275,7 @@ This one gets called in case of error during log in process. So override it if y
 
 ------
 
-> Note that **LogInHappened** and **LoginErrorHappened**  are called only when the user is logging using the login box. That is when the user is manually entering the user name and password. And not when user is logging in implicitly (automatically) by clicking on the app name from the store admin.
+> Note that **LogInHappened** and **LoginErrorHappened**  are called only when the user is logging using the login box entering user name and password manually. And **not** when the user is logging in implicitly (automatically) by clicking on the app name from the store admin which is handled by the *[ABaseShopifyController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abaseshopifycontroller)*.
 
 ### ABaseAppDashBoardController
 
@@ -317,7 +321,7 @@ This is kind of like the previous one. But sometimes you just do not suggest the
 
 ### ABaseMyProfileController
 
-This controller extends *[ABAseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasesubscribercontroller)* that means no one can access this controller except paid valid subscribed (to a valid billing plan) users (stores). It has two interesting action methods
+This controller extends *[ABaseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasesubscribercontroller)* that means no one can access this controller except paid valid subscribed (to a valid billing plan) users (stores). It has two interesting action methods
 
 ```csharp
 public virtual async Task<ActionResult> Index()	
@@ -355,6 +359,7 @@ This controller use these two following attributes
 [Authorize(Roles = UserInContextHelper.ADMIN_ROLE)]
 [ServiceFilter(typeof(IPAddressVerification),Order = IPAddressVerification.DEFAULT_ORDER)]
 ```
+
 First one makes sure the user role is admin.
 
 Second one makes sure that the accessing users IP address is listed as privileged IP address in the [database settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#2-database-settings).
@@ -371,9 +376,7 @@ When you create a project using the the [ExicoShopifyApp](https://www.nuget.org/
 - ShopifyController
 - UninstallController
 
-
-
-These controllers already extends the Base Controllers. So that you do not have to remember and extend them when you start creating a *Shopify* store app using the *Exico Shopify Framework*.
+These controllers already extends the Base Controllers. So that you do not have to remember and extend them when you first create a *Shopify* store app project using the *Exico Shopify Framework*.
 
 If you know the internals of the base controllers then you already know these above controller's purpose and what methods to override in what situations.
 
@@ -382,10 +385,3 @@ If you know the internals of the base controllers then you already know these ab
 > Note that the name of these default controllers are not random. These are dictated in the [database settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings). For example the name of the **ShopifyController**  coming from the database setting called **SHOPIFY_CONTROLLER**. Same goes for the **AccountContrller** is here because of the default value of the database setting called **ACCOUNT_CONTROLLER**. If you look at the [database settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings) you will find more settings like the ones that I mentioned.
 >
 > It is recommended that you do not change these settings values until unless there is a strong reason.
-
-
-
-
-
-
-
