@@ -72,19 +72,14 @@ Now the item names are pretty self explanatory. A detail description of all sett
 Now the only items that we will be changing in that section are 
 
 - SECRET_KEY (get it from the app setup page within the Shopify partner dashboard)
-
 - API_KEY (get it from the app setup page within the Shopify partner dashboard)
 
 <kbd>  ![Imgur](https://i.imgur.com/7EzdNqn.png)</kbd>
 
 - SEND_GRID_API_KEY ([SendGrid](https://sendgrid.com))
-
 - APP_BASE_URL (if you wish to run the app on different port on local machine)
-
 - SHOPIFY_EMAILS_FROM_ADDRESS  
-
 - SHOPIFY_EVENT_EMAIL_SUBSCRIBERS
-
 - APP_SUPPORT_EMAIL_ADDRESS
 
 
@@ -117,7 +112,6 @@ Now lets build the project and it should compile without error. Run the app and 
 Once the app runs it also creates the database in the background. If you connect to your database server then you should see the database is indeed created 
 
 <kbd>![Imgur](https://i.imgur.com/8t7C6Yc.png)</kbd>
-
 
 ### 4. App settings in the Shopify partner dashboard
 
@@ -155,7 +149,7 @@ As for the mandatory controller settings leave them blank for now.
 
 
 
-Now lets do one more thing, let's just disable **Shopify Embedded App Sdk**  for now. Because as of yet apps built using this framework have problem running as embedded (**I will soon have a fix for that**).
+Now lets do one more thing, let's just disable **Shopify Embedded App Sdk**  for now. ~~Because as of yet apps built using this framework have problem running as embedded (**I will soon have a fix for that**)~~**[IT IS FIXED NOW]**.
 
 <kbd>![Imgur](https://i.imgur.com/2sRNmsC.png)</kbd>
 
@@ -187,16 +181,16 @@ First screen that will appear is this
 
 >
 >
-> The two permissions that are listed above are coming from our **appsettings.Development.json** file's following section.  
+>  The two permissions that are listed above are coming from our **appsettings.Development.json** file's following section.  
 >
 > ```json
-> "Permissions": [
->   "read_inventory",
->   "write_inventory"       
-> ]
+>  "Permissions": [
+>    "read_inventory",
+>    "write_inventory"       
+>  ]
 > ```
 >
->  Add remove permissions according to your need. 
+>   Add remove permissions according to your need. 
 
 
 
@@ -272,46 +266,49 @@ Now during this installation in the background the framework has already produce
 
 <kbd>   ![Imgur](https://i.imgur.com/1UVhVWW.png)</kbd>
 
-2. A welcome message to the store owner with default welcome message (you can customize the message according to your need, we will see the details in the [settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings) wiki page).
+1. A welcome message to the store owner with default welcome message (you can customize the message according to your need, we will see the details in the [settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings) wiki page).
 
 <kbd>   ![Imgur](https://i.imgur.com/6rADfFx.png)</kbd>
 
-3. An error event email. 
+1. An error event email. 
 
 <kbd>   ![Imgur](https://i.imgur.com/Y2RDae0.png)</kbd>
 
    Because we did not specify the uninstall or any webhook definitions in the **appsettings.Development.json**  file,
 
-   ```json
+```json
      "WebHooks": [
        /*{
          "Topic": "orders/create",
          "Callback": "callback-url"
        } */
      ],
-   ```
+```
 
    So the framework auto generated the uninstall webhook for us and it was using the app base URL setting from the database (that was seeded from the *appsettings.Development.json* file)
 
-   ```json
+```json
      "SettingsSeed": {
        ....
        "APP_BASE_URL": "https://localhost:44300",
        ....
      }
-   ```
+```
 
    So the URL it generated was something like below 
-   ```powershell
+
+```powershell
    https://localhost:44300/AppUninstall/AppUninstalled?userId=[some-guid]
-   ```
+```
+
    and the creation of the hook failed because the URL contains **localhost** and Shopify will not allow any URL that contains **localhost** as a part call back URL for any webhooks. As a result Shopify API threw an exception and the framework caught it and notified us about this exception via email.
 
-   > **AppUninstalled**  is a built in controller. We will talk about built in controllers in the [Built in Controllers](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-controllers) wiki page.
+> **AppUninstalled**  is a built in controller. We will talk about built in controllers in the [Built in Controllers](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-controllers) wiki page.
 
----
+------
 
 ## Whats Next ?
+
 So far we have seen an example Shopify App project that is using *Exico Shopify Framework*.**But it doesn't do anything.That's because we haven't written anything yet**. At this point the possibilities are endless. You can create any kind of app using this base project. If you do not need to override any default functionalities/views then the next step would be to create a controller that extends the [ABaseSubscriberController](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasesubscribercontroller) and start writing your app specific code!!
 
 ## Conclusion 
