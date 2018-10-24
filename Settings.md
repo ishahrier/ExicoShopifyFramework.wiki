@@ -31,7 +31,8 @@ Next stop is the following section
   "AdminPassVal": "admin",
   "WebMsgViewName": "_ExicoWebMsg",
   "DbDropRecreateInDev": 0,
-  "PrintViewFileName": 0
+  "PrintViewFileName": 0,
+  "UsesEmbededSdk": 0,
 ```
 
 |                         |                                                              |
@@ -42,6 +43,7 @@ Next stop is the following section
 | **WebMsgViewName**      | This is used internally as the main view by the **WebMsg** plugin. To know more about this please visit the [WebMsg](https://github.com/ishahrier/ExicoShopifyFramework/wiki/WebMsg-Plugin) wiki page. |
 | **DbDropRecreateInDev** | This setting drops the DB and recreates it every time the app is restarted. It is helpful during the development period. And this is available only in the **appsettings.Development.json** and works only if the app is running in development environment. |
 | **PrintViewFileName**   | If value is set to **1** then the framework inserts razor view file path in the rendering div as a custom html tag **x-viewname**. This is great when you want to replace a framework default view with your own custom razor file. In those cases enabling this setting would help you to find the view name that you want to replace. More one customizing view can be found on [Customizing Views](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Customizing-Views) wiki page. | 
+| **UsesEmbededSdk** | ... |
 
 ------
 
