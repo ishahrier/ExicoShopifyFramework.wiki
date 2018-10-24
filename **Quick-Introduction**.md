@@ -149,9 +149,11 @@ As for the mandatory controller settings leave them blank for now.
 
 
 
-Now lets do one more thing, let's just disable **Shopify Embedded App Sdk**  for now. ~~Because as of yet apps built using this framework have problem running as embedded (**I will soon have a fix for that**)~~**[IT IS FIXED NOW]**.
+Now lets do one more thing, let's just disable **Shopify Embedded App Sdk**  for now. 
 
-<kbd>![Imgur](https://i.imgur.com/2sRNmsC.png)</kbd>
+> The framework can run as embedded app as well. But the default behavior is not-embedded model. To enable your app (built with *Exico Shopify Framework* ) to run in embedded mode, you need to enable the option in two places. One that is enabled by default in *Shopify partners dashboard* (app extension section) and the other place is your app's appsettings; setting name is **UsesEmbededSdk**
+>
+> <kbd>![Imgur](https://i.imgur.com/2sRNmsC.png)</kbd>
 
 ### 4. Let's install the app
 
@@ -181,16 +183,16 @@ First screen that will appear is this
 
 >
 >
->  The two permissions that are listed above are coming from our **appsettings.Development.json** file's following section.  
+>   The two permissions that are listed above are coming from our **appsettings.Development.json** file's following section.  
 >
 > ```json
->  "Permissions": [
->    "read_inventory",
->    "write_inventory"       
->  ]
+>   "Permissions": [
+>     "read_inventory",
+>     "write_inventory"       
+>   ]
 > ```
 >
->   Add remove permissions according to your need. 
+>    Add remove permissions according to your need. 
 
 
 
