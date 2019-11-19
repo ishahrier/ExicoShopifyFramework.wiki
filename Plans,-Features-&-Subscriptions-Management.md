@@ -66,11 +66,15 @@ But what if you want to delete/modify or even add a new Plan and Features after 
 
 > There are two tables you have to manually entered the data in.
 >
-> 1. Plans       
+> 1. **Plans**       (where you store the plan descriptions)
 >
 >    <kbd>![](https://github.com/ishahrier/images/blob/master/plan%20table.png)</kbd>
 >
-> 2. PlanDefinitions
+> 2. **PlanDefinitions** (where you store plan specific features)
 >
 >    ![](https://github.com/ishahrier/images/blob/master/plan%20definitions%20table.png)
+
+
+
+## How to use 'Plan' and 'Features'
 
