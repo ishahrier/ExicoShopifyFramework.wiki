@@ -4,7 +4,7 @@ A subscription means a payment agreement, that a customer will subscribe to as a
 
 ## How to enforce 'Subscription'
 
-If you want to make sure that only subscribed users should be able to access a certain area/features
+If you want to make sure that only subscribed users should be able to access a certain area/feature
 
 of the app then you have two options
 
