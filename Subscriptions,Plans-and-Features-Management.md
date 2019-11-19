@@ -12,52 +12,56 @@ of the app then you have two options
 
 ##### 2. Use [**RequireSubscription** ]( https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Filters/RequireSubscription.cs ) filter.
 
+> *ABaseSubscriberController* internally implements *RequireSubscription* filter.
+
 
 
 ## What is a 'Plan' and a 'Feature'
 
-**Plan**: A Plan is a subscription level. You can also refer to it as subscription plan too. A higher level subscription plan is more expansive to subscribe and provides more functionalities to the  customer.
+**Plan**: A Plan is a subscription level. You can also refer to it as subscription plan. A higher level subscription plan is more expansive to subscribe and provides more functionalities to the  customer.
 
-**Feature:**  App features is a list of functionalities that are associated with a plan/subscription.
+**Feature:**  App features is a list of functionalities that are associated with a plan/subscription. Features describe and define the capability of a plan.
 
-**Example**: Lets say you build an app that can create PDF catalog using the storefront products. You decided to create three levels of plans/subscriptions. They are priced differently and have different functionalities.
+**Example**: Lets say you build an app that can create PDF catalogs using the storefront products. You decided to create three levels of plans/subscriptions. They are priced differently and have different functionalities.
 
 > 1. Basic Plan  ($5.99 / month)
 >
->        1.1   Add products using  product custom collections only
+>     1.1   Add products to the catalog using  product custom collections only
 >
->        1.2    Max 200 products per catalog
+>     1.2    Max 200 products per catalog
 >
 > 2. Standard Plan ($7.99 / month)
 >
->        2.1  Products can be added from custom and smart collection
+>     2.1  Products can be added from custom and smart collections
 >
->        2.2  Max 400 products per catalog
+>     2.2  Max 400 products per catalog
 >
 > 3. Pro Plan ($10.99 / month)
 >
->        3.1 Products can be added from custom/smart collections, vendor type, product type
+>     3.1 Products can be added from custom/smart collections, vendor types and product types
 >
->        3.2 Max 800 products per catalog   
+>     3.2 Max 800 products per catalog
+>     
+>     3.3 **Catalogs can be shared in Facebook** 
 >
->    In this above example, we have three **Plans** and each of them has two Fractures
+> In this above example, we have three **Plans** and each of them has different capabilities/features.
 >
 
 
 
 ## How to add 'Plans'/'Subscription Levels'
 
-As of now there is no administration screen to manage  'Subscription Plans' and associated 'Features'. However an initial list of plans (with features) can be listed in the *appsettings.json file* and it will be picked up during the app start time and inserted in the database.
+As of now there is no administration screen to manage  'Subscription Plans' and associated 'Features'. However an initial list of plans (with features) can be listed in the *appsettings.json file* and it will be picked up during the app start time and inserted in to the database.
 
 ```
   "PlansSeed": [
-    {
-      "Name": "Standard", // name of the plan
+   {
+      "Name": "Pro", // name of the plan
       "TrialDays": 5,     // free days 
       "IsTest": true,     // credit card wont be chared in test mode
       "DisplayOrder": 1,  // display sequence
-      "Price": 5.99,      //usd
-      "Description": "Standard plan",
+      "Price": 10.99,      //usd
+      "Description": "Pro plan",
       "Footer": "Plan footer text",
       "Active": true,     // show this plan 
       "IsDev": false,     // if true, only developer will see this plan  
@@ -66,19 +70,24 @@ As of now there is no administration screen to manage  'Subscription Plans' and 
       [    
         {
           "OptionName": "MaxProducts",
-          "OptionValue": "400",
-          "Description": "400 products per catalog"
+          "OptionValue": "800",
+          "Description": "800 products per catalog"
+        },
+        {
+          "OptionName": "CanShareInFb",
+          "OptionValue": "yes",
+          "Description": "Allows pdf catalogs to be shared on facebook"
         }
       ]
     }
   ]
 ```
 
-Please refer to the [Settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#1-appsettingsjson-files) page for details.
+Please refer to the [Settings](https://github.com/ishahrier/ExicoShopifyFramework/wiki/Settings#1-appsettingsjson-files) wiki page for details.
 
-But what if you want to delete/modify or even add a new Plan and Features after the app is started. As I said before there is no administration screen for that; you will have to go to the database and add manually.
+But what if you want to delete/modify or even add a new Plan and Features after the app is deployed. As I said before there is no administration screen for that; you will have to go to the database and add them manually.
 
-> There are two tables you have to manually entered the data in.
+> There are two tables you have to manually enter the data in.
 >
 > 1. **Plans**       (where you store the plan descriptions)
 >
@@ -90,7 +99,7 @@ But what if you want to delete/modify or even add a new Plan and Features after 
 
 
 
-## How to use 'Plan' and 'Features'
+## How to use 'Plan' and 'Features' with in the app
 
 There are two ways for doing that
 
@@ -98,9 +107,9 @@ There are two ways for doing that
 
 Using these two helpers you can check if a user has a specific plan, and then check if a plan has the desired option/feature and value. These helpers are already available if you extend the [**ABaseSubscriberController**]( https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasesubscribercontroller ) or any built in controllers that inherits from the *ABaseSubscriberController* controller.  
 
-For example, suppose you want to check if the user has 'Pro Plan' and you want to check what's the 
+For example, suppose you want to check inside the RenderPdf() method if the user has 'Pro Plan' and you want to see if what's the max number of products the plan supports to be put into the pdf catalog it is going to render.
 
-
+Inside the same controller, in another method called CanShareInFb() you want to check if the users's subscribed plan allows to publish the rendered catalog in Facebook.
 
 ````c#
 //Extend ABaseSubscriberController or any child class of it
@@ -122,7 +131,7 @@ public class MyCatalogAppController : ABaseSubscriberController
         var planId = currentUser.PlanId.Value;
 
         // get plan requirement using this.Plans (IPlansReader)           
-        if (this.Plans[planId].Name.Equals("Pro Plan"))
+        if (this.Plans[planId].Name.Equals("Pro"))
         {
             var maxItemsCanRender = this.Plans[planId, "MaxProducts"];
         }
@@ -131,7 +140,23 @@ public class MyCatalogAppController : ABaseSubscriberController
 
 
     }
+    // Before sharing to fb lets check if plan allows that feature
+    public async Task<IActionResult> ShareOnDb()
+    {
+        //get user and plan id using this.AppUserCache (IUserCaching)
+        var currentUser = await this.AppUserCache.GetLoggedOnUser();
+        var planId = currentUser.PlanId.Value;
+        
+        // get plan requirement using this.Plans (IPlansReader)  
+        var isYes = this.Plans[planId, "CanShareInFb"];
+        
+        if(isYes=="yes"){
+            //....share on fb
+        }else{
+            //let user know his/her plan doesnt support it, may be ask to upgrade
+        }
 
+    }
     .....
 }
 ````
