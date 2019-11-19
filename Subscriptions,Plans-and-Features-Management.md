@@ -8,11 +8,11 @@ If you want to make sure that only subscribed users should be able to access a c
 
 of the app then you have two options
 
-1.  Extend the [**ABaseSubscriberController**]( https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasesubscribercontroller ) controller.  (Recommended)
+##### 1. Extend the [**ABaseSubscriberController**]( https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasesubscribercontroller ) controller.  (Recommended)
 
-2. Use [**RequireSubscription** ]( https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Filters/RequireSubscription.cs ) filter.
+##### 2. Use [**RequireSubscription** ]( https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Filters/RequireSubscription.cs ) filter.
 
-   
+
 
 ## What is a 'Plan' and a 'Feature'
 
@@ -38,7 +38,7 @@ of the app then you have two options
 >
 >        3.1 Products can be added from custom/smart collections, vendor type, product type
 >
->        3.2 Unlimited number of products per catalog>    
+>        3.2 Max 800 products per catalog   
 >
 >    In this above example, we have three **Plans** and each of them has two Fractures
 >
@@ -57,7 +57,7 @@ As of now there is no administration screen to manage  'Subscription Plans' and 
       "IsTest": true,     // credit card wont be chared in test mode
       "DisplayOrder": 1,  // display sequence
       "Price": 5.99,      //usd
-      "Description": "This is a standard plan",
+      "Description": "Standard plan",
       "Footer": "Plan footer text",
       "Active": true,     // show this plan 
       "IsDev": false,     // if true, only developer will see this plan  
@@ -92,13 +92,59 @@ But what if you want to delete/modify or even add a new Plan and Features after 
 
 ## How to use 'Plan' and 'Features'
 
-To enforce a plan or a specific feature use  [RequirePlan]( https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Filters/RequiresPlan.cs ) filter.
+There are two ways for doing that
+
+##### 1. Use the helpers (  [IPlansReader]( https://github.com/ishahrier/ExicoShopifyFramework/tree/Development/eXico.Shopify.Web.Core/Modules/PlansReader ) and [IUserCaching]( https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Modules/UserCaching/IUserCaching.cs ) )
+
+Using these two helpers you can check if a user has a specific plan, and then check if a plan has the desired option/feature and value. These helpers are already available if you extend the [**ABaseSubscriberController**]( https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasesubscribercontroller ) or any built in controllers that inherits from the *ABaseSubscriberController* controller.  
+
+For example, suppose you want to check if the user has 'Pro Plan' and you want to check what's the 
+
+
+
+````c#
+//Extend ABaseSubscriberController or any child class of it
+public class MyCatalogAppController : ABaseSubscriberController
+{
+    //Implement constructor
+    public MyCatalogAppController(IPlansReader plansReader, 
+                                  IUserCaching cachedUser, 
+                                  IConfiguration config,
+                                  IDbSettingsReader settings, 
+                                  ILogger logger) : 
+    base(plansReader, cachedUser, config, settings, logger){}
+
+    // Need to check user plan and features for this method
+    public async Task<IActionResult> RenderPdf()
+    {
+        //get user and plan id using this.AppUserCache (IUserCaching)
+        var currentUser = await this.AppUserCache.GetLoggedOnUser();
+        var planId = currentUser.PlanId.Value;
+
+        // get plan requirement using this.Plans (IPlansReader)           
+        if (this.Plans[planId].Name.Equals("Pro Plan"))
+        {
+            var maxItemsCanRender = this.Plans[planId, "MaxProducts"];
+        }
+
+        //....do something with the extracted information
+
+
+    }
+
+    .....
+}
+````
+
+
+
+##### 2. Use  [RequirePlan]( https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Filters/RequiresPlan.cs ) filter.
 
 If you want to check if a user has a specific plan subscribed to be able to enjoy a feature. Then use the filter  like below. 
 
 ```c#
 [TypeFilter(typeof(RequiresPlan), Arguments = new object[] { 1 /*plan id*/ }, Order = RequiresPlan.DEFAULT_ORDER)]
-public IActionResult MyAwesomeFeatureAction(){
+public async Task<IActionResult> RenderPdf(){
     .......
 }
 ```
@@ -109,11 +155,12 @@ If you need to check user's plan and also want to check an one of its option's v
 
 ```c#
 [TypeFilter(typeof(RequiresPlan), Arguments = new object[] { 1 /*plan id*/, "CanDoThat","1" }, Order = RequiresPlan.DEFAULT_ORDER)]
-public IActionResult MyAwesomeFeatureAction(){
+public async Task<IActionResult> RenderPdf(){
     .......
 }
 ```
 
 
 
-TODO : Instead of ID in future you can supply plan name. I think that would be more convenient. Also I want to be able to pass a list of plan names and options and their values to determine if the user should  allowed to access a feature or not. 
+TODO : Instead of  plan id, in future you can supply plan name. I think that would be more convenient. Also I want to be able to pass a list of plan names and options and their values to determine if the user should  be allowed to access an action or not. 
+
