@@ -1,6 +1,6 @@
 ## What is a 'Subscription'
 
-A subscription means a payment agreement, that a customer subscribed to. It is a monthly recurring payment that the subscribed customer will be charged by Shopify every 30 days. For more information on recurring charge please refer to Shopify API documentation [API](https://help.shopify.com/en/api/reference/billing/recurringapplicationcharge)
+A subscription means a payment agreement, that a customer will subscribe to as a part of the app installation process. It is a monthly recurring payment that the subscribed customer will be charged by Shopify every 30 days. For more information on recurring charge please refer to Shopify API documentation [API](https://help.shopify.com/en/api/reference/billing/recurringapplicationcharge)
 
 ## How to enforce 'Subscription'
 
