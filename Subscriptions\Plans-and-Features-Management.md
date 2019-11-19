@@ -8,7 +8,7 @@ If you want to make sure that only subscribed users should be able to access a c
 
 of the app then you have two options
 
-1.  Extend the [**ABaseSubscriberController**]( https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasesubscribercontroller ) controller.  (**Recommened**)
+1.  Extend the [**ABaseSubscriberController**]( https://github.com/ishahrier/ExicoShopifyFramework/wiki/Built-in-Controllers#abasesubscribercontroller ) controller.  (Recommended)
 
 2. Use [**RequireSubscription** ]( https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Filters/RequireSubscription.cs ) filter.
 
@@ -24,28 +24,26 @@ of the app then you have two options
 
 > 1. Basic Plan  ($5.99 / month)
 >
->    ​    1.1   Add products using  product custom collections only
+>        1.1   Add products using  product custom collections only
 >
->    ​    1.2    Max 200 products per catalog
+>        1.2    Max 200 products per catalog
 >
 > 2. Standard Plan ($7.99 / month)
 >
->    ​    2.1  Products can be added from custom and smart collection
+>        2.1  Products can be added from custom and smart collection
 >
->    ​    2.2  Max 400 products per catalog
+>        2.2  Max 400 products per catalog
 >
 > 3. Pro Plan ($10.99 / month)
 >
->    ​    3.1 Products can be added from custom/smart collections, vendor type, product type
+>        3.1 Products can be added from custom/smart collections, vendor type, product type
 >
->    ​    3.2 Unlimited number of products per catalog
->
->    
+>        3.2 Unlimited number of products per catalog>    
 >
 >    In this above example, we have three **Plans** and each of them has two Fractures
 >
->    
->
+
+
 
 ## How to add 'Plans'/'Subscription Levels'
 
@@ -94,3 +92,28 @@ But what if you want to delete/modify or even add a new Plan and Features after 
 
 ## How to use 'Plan' and 'Features'
 
+To enforce a plan or a specific feature use  [RequirePlan]( https://github.com/ishahrier/ExicoShopifyFramework/blob/Development/eXico.Shopify.Web.Core/Filters/RequiresPlan.cs ) filter.
+
+If you want to check if a user has a specific plan subscribed to be able to enjoy a feature. Then use the filter  like below. 
+
+```c#
+[TypeFilter(typeof(RequiresPlan), Arguments = new object[] { 1 /*plan id*/ }, Order = RequiresPlan.DEFAULT_ORDER)]
+public IActionResult MyAwesomeFeatureAction(){
+    .......
+}
+```
+
+If you need to check user's plan and also want to check an one of its option's value of the plan then follow this example.  Lets say there is a plan with id =1 and we need to check if one of the options/features (coming from plan definitions table) of this plan called 'CanDoThat' has a value of  '1'.  If it  is '1' only then the user is allowed to access that particular feature (controller action).
+
+
+
+```c#
+[TypeFilter(typeof(RequiresPlan), Arguments = new object[] { 1 /*plan id*/, "CanDoThat","1" }, Order = RequiresPlan.DEFAULT_ORDER)]
+public IActionResult MyAwesomeFeatureAction(){
+    .......
+}
+```
+
+
+
+TODO : Instead of ID in future you can supply plan name. I think that would be more convenient. Also I want to be able to pass a list of plan names and options and their values to determine if the user should  allowed to access a feature or not. 
