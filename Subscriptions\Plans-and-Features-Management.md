@@ -51,10 +51,10 @@ of the app then you have two options
 
 As of now there is no administration screen to manage  'Subscription Plans' and associated 'Features'. However an initial list of plans (with features) can be listed in the *appsettings.json file* and it will be picked up during the app start time and inserted in the database.
 
-```json
+```
   "PlansSeed": [
     {
-      "Name": "Standard", /*name of the plan*/
+      "Name": "Standard", // name of the plan
       "TrialDays": 5,     // free days 
       "IsTest": true,     // credit card wont be chared in test mode
       "DisplayOrder": 1,  // display sequence
