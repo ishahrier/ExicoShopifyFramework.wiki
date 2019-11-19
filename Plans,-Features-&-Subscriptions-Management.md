@@ -71,4 +71,6 @@ But what if you want to delete/modify or even add a new Plan and Features after 
 >    <kbd>![](https://github.com/ishahrier/images/blob/master/plan%20table.png)</kbd>
 >
 > 2. PlanDefinitions
+>
+>    ![](https://github.com/ishahrier/images/blob/master/plan%20definitions%20table.png)
 
